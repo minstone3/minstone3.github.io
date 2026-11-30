@@ -4,13 +4,18 @@ import logisticsImage from '../assets/solution-logistics.jpg'
 import manufacturingImage from '../assets/solution-manufacturing.jpg'
 import retailHealthcareImage from '../assets/solution-retail-healthcare.jpg'
 import robotAmrImage from '../assets/robot-amr.jpg'
+import dasTerminalImage from '../assets/das-terminal.png'
+import dpsTerminalImage from '../assets/dps-terminal.png'
+import returnTerminalImage from '../assets/return-terminal.png'
 import { useLanguage } from '../i18n/LanguageContext'
 
 const solutionImages = [logisticsImage, manufacturingImage, retailHealthcareImage]
+const dasTerminalImages = [dasTerminalImage, dpsTerminalImage, returnTerminalImage]
 
 export default function Home() {
   const { t } = useLanguage()
   const robot = t.solutions.robot
+  const das = t.solutions.das
 
   return (
     <>
@@ -69,8 +74,41 @@ export default function Home() {
               ))}
             </ol>
           </div>
-          <Link className="robot-jump mono" to="/solutions">
+          <Link className="robot-jump mono" to="/solutions#robot">
             {robot.jump}
+          </Link>
+        </div>
+      </section>
+
+      <section className="section das-preview" aria-labelledby="home-das-title">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="product-kicker mono">{das.kicker}</p>
+              <h2 id="home-das-title">
+                {das.title[0]}
+                <br />
+                {das.title[1]}
+              </h2>
+            </div>
+            <p className="section-intro">{das.intro}</p>
+          </div>
+          <div className="das-preview-grid">
+            {das.items.map((item, index) => (
+              <Link className="das-preview-card" to="/solutions#das" key={item.code}>
+                <div className="das-module-head">
+                  <span className="das-badge mono">{item.code}</span>
+                  <h3>{item.subtitle}</h3>
+                </div>
+                <p>{item.summary}</p>
+                <figure className="das-terminal-frame is-compact">
+                  <img src={dasTerminalImages[index]} alt={item.terminalAlt} />
+                </figure>
+              </Link>
+            ))}
+          </div>
+          <Link className="robot-jump mono" to="/solutions#das">
+            {das.jump}
           </Link>
         </div>
       </section>

@@ -107,7 +107,34 @@ export type Messages = {
       intro: string
       imageAlt: string
       loop: Array<{ number: string; title: string; note: string }>
-      items: Array<{ title: string; description: string; imageAlt: string;       points: string[] }>
+      items: Array<{ title: string; description: string; imageAlt: string; points: string[] }>
+    }
+    das: {
+      kicker: string
+      jump: string
+      title: LinePair
+      intro: string
+      uiLabel: string
+      terminalLabel: string
+      items: Array<{
+        code: string
+        subtitle: string
+        summary: string
+        uiAlt: string
+        terminalAlt: string
+        points: string[]
+      }>
+      highlights: Array<{ label: string; value: string; note: string }>
+      supply: {
+        kicker: string
+        title: string
+        intro: string
+        note: string
+        groups: Array<{
+          kind: string
+          items: Array<{ pattern: string; scope: string; featured?: boolean }>
+        }>
+      }
     }
   }
   news: {
@@ -490,7 +517,7 @@ export const messages: Record<Language, Messages> = {
           { number: '02', title: '현재 위치', note: 'Tag·Anchor가 자산 좌표와 상태를 수집' },
           { number: '03', title: '동적 미션', note: 'AI Core가 현재 좌표로 목적지를 설정' },
           { number: '04', title: '탐색·운반', note: 'AMR이 대상을 확인하고 픽업·이송' },
-          { number: '05', title: '결과 기록', note: '진행과 완료를 관제와 이력에 반영' },
+          { number: '05', title: '분류·결과 통합', note: '분류·분배·반품 결과를 관제와 이력에 반영' },
         ],
         items: [
           {
@@ -520,6 +547,92 @@ export const messages: Record<Language, Messages> = {
             points: ['피킹·분배 원스톱', 'LED로 대상 카트 표시', '수량 확인 후 추가·빼기 완료', '오피킹률 95% 이상 감소'],
           },
         ],
+      },
+      das: {
+        kicker: 'DAS SOLUTION',
+        jump: 'DAS 솔루션 보기',
+        title: ['분배·피킹·반품을', '한 화면과 단말로.'],
+        intro:
+          'AMR 키오스크와 연동되는 관제 UI·현장 단말로 분배(DAS)·피킹(DPS)·반품(RETURN)을 처리합니다. 위치 탐색과 로봇 픽업에 이어 현장 분류까지 하나의 흐름으로 연결합니다.',
+        uiLabel: '관제 UI',
+        terminalLabel: '현장 단말',
+        items: [
+          {
+            code: 'DAS',
+            subtitle: '분배 지원',
+            summary: 'B2B 매장·목적지별 출고 수량을 슬롯 단말과 색상으로 안내해 빠르고 정확하게 분배합니다.',
+            uiAlt: 'B2B 매장 출고 작업과 셀 분배 상태를 관리하는 DAS 관제 UI 화면',
+            terminalAlt: '목적지 슬롯별 분배 수량과 상태 색상을 표시하는 DAS 현장 단말 화면',
+            points: [
+              '목적지(슬롯)별 분배 수량 표시',
+              '색상으로 분배 대상·완료 구분',
+              '관제 UI에서 분배 작업 지시·진행 관리',
+            ],
+          },
+          {
+            code: 'DPS',
+            subtitle: '피킹 지원',
+            summary: 'B2C 배치 주문의 피킹 위치와 품명·수량을 직관적으로 표시하고, 완료 처리 후 다음 작업으로 이어집니다.',
+            uiAlt: 'B2C 출고 피킹 작업과 배치별 진행률을 관리하는 DPS 관제 UI 화면',
+            terminalAlt: '피킹 슬롯별 상품 이미지와 품명·수량을 표시하는 DPS 현장 단말 화면',
+            points: [
+              '피킹 위치(슬롯)별 품명·수량 표시',
+              '완료 처리 후 다음 피킹으로 진행',
+              '관제 UI에서 오더·진행률 모니터링',
+            ],
+          },
+          {
+            code: 'RETURN',
+            subtitle: '반품 처리',
+            summary: '반품 상품의 이미지와 수량을 슬롯에 표시해 검수부터 재입고·재분류까지 한 번에 처리합니다.',
+            uiAlt: '반품 검수 수량과 셀별 반품 상품을 관리하는 RETURN 관제 UI 화면',
+            terminalAlt: '반품 상품 이미지와 완료 수량을 슬롯별로 표시하는 RETURN 현장 단말 화면',
+            points: [
+              '반품 상품 이미지·수량을 슬롯에 표시',
+              '재입고·재분류 위치 지시',
+              '관제 UI에서 반품 처리 이력 관리',
+            ],
+          },
+        ],
+        highlights: [
+          { label: 'ACCURACY', value: '오피킹률 95%↓', note: 'LED·바코드 검수와 슬롯 안내로 오분류 차단' },
+          { label: 'REAL-TIME', value: '위치·작업 상태 연동', note: 'RTLS·AMR 키오스크·관제 UI 실시간 동기화' },
+          { label: 'APPLICATION', value: '물류·제조·유통 현장', note: '탐색·픽업·분류·반품까지 하나로 통합' },
+        ],
+        supply: {
+          kicker: 'SUPPLY PATTERNS',
+          title: 'RTLS · ROBOT · DAS 개별 또는 결합 공급',
+          intro: 'Total Solution뿐 아니라 고객 요청과 현장 조건에 따라 필요한 솔루션만 단독 또는 결합해 공급합니다.',
+          note: '공급 범위와 구성은 고객 요청과 현장 조건에 따라 협의합니다.',
+          groups: [
+            {
+              kind: '개별 공급',
+              items: [
+                { pattern: 'RTLS 단독', scope: 'UWB 측위 · 자산 탐색 · Tag 현장 표시' },
+                { pattern: 'ROBOT 단독', scope: 'AMR 운영 · Robot IMS 차량·미션 관제' },
+                { pattern: 'DAS 단독', scope: 'DAS · DPS · RETURN 분배·피킹·반품 처리' },
+              ],
+            },
+            {
+              kind: '결합 공급',
+              items: [
+                { pattern: 'RTLS + ROBOT', scope: '보정 좌표를 AMR 목적지·픽업에 연동' },
+                { pattern: 'ROBOT + DAS', scope: 'AMR 픽업·운반에 분배·피킹 키오스크 연동' },
+                { pattern: 'RTLS + DAS', scope: '위치 탐색·Tag 표시와 분배·피킹 연계' },
+              ],
+            },
+            {
+              kind: 'Total Solution',
+              items: [
+                {
+                  pattern: 'RTLS + ROBOT + DAS',
+                  scope: '실시간으로 찾고 → 로봇이 픽업하고 → DAS·DPS·RETURN으로 분류까지 하나로 운영',
+                  featured: true,
+                },
+              ],
+            },
+          ],
+        },
       },
     },
     news: {
@@ -570,7 +683,7 @@ export const messages: Record<Language, Messages> = {
     contact: {
       kicker: 'Partnership / PoC / SI',
       title: ['현장의 다음 장면을', '함께 만들어 보세요.'],
-      copy: '스마트 물류·공장의 RTLS–AMR 현장 실증, WMS/MES/ERP 연동, 로봇 자동화 공동 사업까지 논의할 수 있습니다.',
+      copy: '스마트 물류·제조·유통 현장의 RTLS·AMR·DAS 현장 실증, WMS/MES/ERP 연동, 개별·결합 공급 및 공동 사업까지 논의할 수 있습니다.',
       visualAlt: '밝은 회의실에서 WMS·MES·위치 지도를 함께 보며 시스템 연동을 논의하는 장면',
       related: [
         {
@@ -913,7 +1026,7 @@ export const messages: Record<Language, Messages> = {
           { number: '02', title: 'Live location', note: 'Tags and anchors collect the asset coordinate and status' },
           { number: '03', title: 'Dynamic mission', note: 'AI Core sets the destination from the current coordinate' },
           { number: '04', title: 'Search and carry', note: 'The AMR confirms the target, then picks up and transfers it' },
-          { number: '05', title: 'Result record', note: 'Progress and completion land in monitoring and history' },
+          { number: '05', title: 'Sorting & sync', note: 'Assorting, picking, and return results sync back to monitoring' },
         ],
         items: [
           {
@@ -943,6 +1056,92 @@ export const messages: Record<Language, Messages> = {
             points: ['One-stop picking and distribution', 'LED marks the target cart', 'Confirm quantity, then complete add or remove', 'Mis-picks reduced by 95% or more'],
           },
         ],
+      },
+      das: {
+        kicker: 'DAS SOLUTION',
+        jump: 'See the DAS solution',
+        title: ['Distribution, picking, and returns', 'in one screen and terminal.'],
+        intro:
+          'Handle distribution (DAS), picking (DPS), and returns (RETURN) through a control UI and floor terminals linked with the AMR kiosk — connecting location search, robot pickup, and on-site sorting in one flow.',
+        uiLabel: 'Control UI',
+        terminalLabel: 'Floor Terminal',
+        items: [
+          {
+            code: 'DAS',
+            subtitle: 'Distribution Assist',
+            summary: 'Displays outbound quantities per destination slot with color cues for fast, accurate B2B store distribution.',
+            uiAlt: 'DAS control UI managing B2B store outbound orders and cell distribution status',
+            terminalAlt: 'DAS floor terminal displaying per-slot distribution quantities and color status',
+            points: [
+              'Displays distribution quantity per destination slot',
+              'Distinguishes active and completed slots by color',
+              'Directs and tracks distribution jobs from the control UI',
+            ],
+          },
+          {
+            code: 'DPS',
+            subtitle: 'Digital Picking',
+            summary: 'Shows item names and quantities by picking slot for B2C batch orders, advancing automatically upon completion.',
+            uiAlt: 'DPS control UI managing B2C outbound picking batches and progress rates',
+            terminalAlt: 'DPS floor terminal displaying item images, names, and quantities by picking slot',
+            points: [
+              'Displays item name and quantity per picking slot',
+              'Advances to the next pick immediately after confirmation',
+              'Monitors orders and completion rates in the control UI',
+            ],
+          },
+          {
+            code: 'RETURN',
+            subtitle: 'Return Processing',
+            summary: 'Displays returned item images and quantities on each slot to guide inspection, restocking, and re-sorting.',
+            uiAlt: 'RETURN control UI managing return inspection counts and per-cell returned items',
+            terminalAlt: 'RETURN floor terminal displaying returned item images and completed counts per slot',
+            points: [
+              'Displays returned item image and quantity on each slot',
+              'Guides restocking and re-sorting locations on the floor',
+              'Tracks full return processing history in the control UI',
+            ],
+          },
+        ],
+        highlights: [
+          { label: 'ACCURACY', value: '95%+ fewer mis-picks', note: 'LED and barcode verification blocks sorting errors' },
+          { label: 'REAL-TIME', value: 'Location & job sync', note: 'Live sync across RTLS, AMR kiosk, and control UI' },
+          { label: 'APPLICATION', value: 'Logistics · Mfg · Retail', note: 'Unified search, pickup, sorting, and return flow' },
+        ],
+        supply: {
+          kicker: 'SUPPLY PATTERNS',
+          title: 'RTLS · ROBOT · DAS standalone or combined supply',
+          intro: 'Adopt the full Total Solution or deploy only the modules your site needs — standalone or in combination.',
+          note: 'Supply scope and configuration are tailored to site requirements.',
+          groups: [
+            {
+              kind: 'Standalone',
+              items: [
+                { pattern: 'RTLS only', scope: 'UWB positioning · asset search · Tag floor display' },
+                { pattern: 'ROBOT only', scope: 'AMR operations · Robot IMS fleet & mission control' },
+                { pattern: 'DAS only', scope: 'DAS · DPS · RETURN distribution, picking, and returns' },
+              ],
+            },
+            {
+              kind: 'Combined',
+              items: [
+                { pattern: 'RTLS + ROBOT', scope: 'Feeds corrected coordinates into AMR destinations and pickups' },
+                { pattern: 'ROBOT + DAS', scope: 'Links AMR pickup and transport with sorting/picking kiosks' },
+                { pattern: 'RTLS + DAS', scope: 'Connects location search and Tag display with sorting/picking' },
+              ],
+            },
+            {
+              kind: 'Total Solution',
+              items: [
+                {
+                  pattern: 'RTLS + ROBOT + DAS',
+                  scope: 'Locate in real time → pick up with robots → sort with DAS·DPS·RETURN on one platform',
+                  featured: true,
+                },
+              ],
+            },
+          ],
+        },
       },
     },
     news: {
@@ -993,7 +1192,7 @@ export const messages: Record<Language, Messages> = {
     contact: {
       kicker: 'Partnership / PoC / SI',
       title: ['Let’s build the next scene', 'on site together.'],
-      copy: 'We can discuss RTLS–AMR field PoCs for logistics and factories, WMS/MES/ERP integration, and joint work on robot automation.',
+      copy: 'We can discuss RTLS, AMR, and DAS field PoCs for logistics, manufacturing, and retail, WMS/MES/ERP integration, and standalone or combined deployments.',
       visualAlt: 'A bright meeting room where teams review WMS, MES, and a live location map',
       related: [
         {
