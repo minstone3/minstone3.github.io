@@ -100,6 +100,7 @@ export type Messages = {
       uiAlt: string
       terminalAlt: string
       points: Array<{ title: string; description: string; example: string }>
+      synergies: Array<{ title: string; description: string }>
     }
     diff: {
       kicker: string
@@ -449,8 +450,8 @@ export const messages: Record<Language, Messages> = {
       ],
       hybrid: {
         kicker: 'HYBRID SPATIAL ENGINE',
-        title: '식별과 비식별을 하나의 공간으로 읽습니다.',
-        copy: '일반 RTLS는 태그가 있는 대상만 봅니다. Hybrid Spatial Engine은 식별이 필요한 대상과, 태그가 없어 이름 없이 움직이는 대상을 같은 공간 모델에서 읽습니다. 누가인지는 UWB가 담당하고, 태그가 없는 존재와 경로는 고성능 레이더가 실시간으로 추적합니다. 물류·제조·리테일·헬스케어처럼 태그를 붙일 수 있는 대상과 붙이지 않는 대상이 한 공간에 섞인 현장에, 두 데이터를 한 시각으로 맞춰 운영합니다.',
+        title: '식별·비식별 인식부터 DAS 분류까지 하나의 공간으로 연결합니다.',
+        copy: '일반 RTLS는 태그가 있는 대상만 봅니다. Hybrid Spatial Engine은 UWB 식별 측위, 60GHz 고성능 레이더 추적, 그리고 DAS·DPS·RETURN 통합 분류 기술을 하나의 공간 모델로 결합합니다. RTLS·ROBOT·DAS 이종 기술을 한 시각으로 맞춰 탐색부터 로봇 이송, 현장 분배·피킹·반품까지 운영 시너지를 만듭니다.',
         imageAlt: '식별 객체와 비식별 대상이 한 공간에서 함께 추적되는 하이브리드 현장',
         points: [
           {
@@ -465,6 +466,12 @@ export const messages: Record<Language, Messages> = {
               '태그가 없는 사람·설비·이동체도 60GHz FMCW 레이더로 탐지·추적합니다. 신원을 묻지 않고 위치와 움직임만 읽어, 태그를 붙일 수 없거나 붙일 필요가 없는 대상을 놓치지 않습니다.',
             example: '예: 창고 방문객, 라인 통과 인원, 매장 고객·병원 보호자처럼 태그 없는 동선을 궤적으로 실시간 추적합니다.',
           },
+          {
+            title: 'DAS · DPS · RETURN 통합 분류',
+            description:
+              '분배(DAS)·피킹(DPS)·반품(RETURN) 솔루션을 하나의 관제 UI와 슬롯 단말 체계로 통합 관리합니다. RTLS 위치 탐색과 ROBOT(AMR) 운반 등 이종 기술과 결합해 탐색→픽업→분류 시너지를 극대화합니다.',
+            example: '예: UWB로 찾고 AMR이 운반한 상품을 단일 DAS 플랫폼에서 분배·피킹·반품까지 즉시 처리합니다.',
+          },
         ],
         merits: [
           {
@@ -473,28 +480,28 @@ export const messages: Record<Language, Messages> = {
             example: '예: 피킹 통로, 공정 통로, 매장 통로·병동 복도에 태그 없는 사람이 들어와도 혼잡·충돌 구간으로 표시됩니다.',
           },
           {
-            title: '실시간 융합',
-            description: 'UWB 좌표와 레이더 궤적을 같은 시각에 맞춰 하나의 운영 화면으로 합칩니다. 식별된 이동체와 비식별 보행자가 같은 통로에 있어도 교차 상황을 한눈에 봅니다.',
-            example: '예: 물류 AGV, 공정 AMR, 병원 이송 카트가 태그 없는 사람과 경로가 겹치면 관제·현장 화면에 함께 경고합니다.',
+            title: '이종 기술(RTLS·ROBOT·DAS) 결합 시너지',
+            description: 'UWB 좌표, 레이더 궤적, AMR 미션, DAS 분류 실적을 하나의 운영 화면으로 융합합니다. 서로 다른 기술이 실시간으로 맞물려 대기·병목·오분류를 동시에 줄입니다.',
+            example: '예: 위치 탐색(RTLS) → 자율 픽업·운반(ROBOT) → LED·바코드 분류(DAS)가 끊김 없이 이어집니다.',
           },
           {
-            title: '식별이 필요할 때만 태그',
-            description: 'ID가 필요한 대상은 UWB로, 존재와 경로만 필요한 대상은 레이더로 처리합니다. 모든 사람·물건에 태그를 붙이지 않고도 공간 운영이 가능합니다.',
-            example: '예: 정규 작업자·자산·의료기기는 태그, 방문객·고객·보호자는 레이더 동선만으로 관리합니다.',
+            title: 'DAS · DPS · RETURN 단일 통합 관리',
+            description: '별도 시스템을 각각 구축하지 않고 분배·피킹·반품을 하나의 서버와 단말로 운영합니다. 현장 작업 모드만 전환해 구축 비용과 운영 복잡도를 낮춥니다.',
+            example: '예: 오전 B2B 출고는 DAS, 오후 B2C 배치 피킹은 DPS, 반품 검수·재입고는 RETURN으로 전환 운영합니다.',
           },
         ],
         cases: [
           {
             title: '스마트 물류 & 풀필먼트',
-            description: '셀 재고·피킹 작업자는 UWB로 식별하고, 통로의 방문객과 태그 없는 팔레트는 레이더로 추적해 동선 충돌과 병목을 줄입니다.',
+            description: '셀 재고·작업자는 UWB로 식별하고 비식별 동선은 레이더로 추적하며, AMR 운반과 DAS·DPS 분배·피킹을 결합해 병목과 오피킹을 동시에 줄입니다.',
           },
           {
             title: '스마트 제조 & 공정 관리',
-            description: '재공품·대차·작업자는 태그로 공정을 따라가고, 라인을 지나는 임시 인원과 적재는 레이더로 읽어 AGV/AMR 교차와 병목을 방지합니다.',
+            description: '재공품·대차·작업자는 태그로 공정을 따라가고 라인 통과 인원은 레이더로 읽어 AGV/AMR 교차를 방지하며, 자재 공급과 공정 간 분배까지 연동합니다.',
           },
           {
             title: '스마트 리테일 & 헬스케어',
-            description: '직원·의료기기·고가 상품은 식별하고, 고객·보호자 동선은 태그 없이 레이더로 읽어 혼잡·대기·자산 위치를 함께 운영합니다.',
+            description: '매장 재고 분류·RETURN 반품 처리와 고가 상품·의료기기 식별, 고객·보호자 동선 추적을 하나의 공간 플랫폼에서 통합 운영합니다.',
           },
         ],
       },
@@ -522,6 +529,20 @@ export const messages: Record<Language, Messages> = {
             description:
               '수동 입력·문제 보고와 확인 전 출발 금지 로직으로 현장 오류를 사전 차단합니다. 단일 엔진에서 DAS(분배)·DPS(피킹)·RETURN(반품) 모드를 현장 조건에 맞게 전환 운영합니다.',
             example: '예: B2B 출고는 DAS, B2C 배치 피킹은 DPS, 반품 검수·재분류는 RETURN 모드로 동일 단말에서 처리합니다.',
+          },
+        ],
+        synergies: [
+          {
+            title: 'DAS · DPS · RETURN 통합 관리',
+            description: '분배·피킹·반품 3가지 솔루션을 별도 구축하지 않고 하나의 관제 UI와 현장 단말 체계에서 통합 운영합니다.',
+          },
+          {
+            title: 'RTLS × DAS 결합 시너지',
+            description: 'UWB 실시간 위치 탐색과 Tag 점등 안내를 DAS 슬롯 분배·피킹과 연결해 재고 탐색 시간을 크게 줄입니다.',
+          },
+          {
+            title: 'ROBOT(AMR) × DAS 결합 시너지',
+            description: 'AMR 자율 픽업·운반과 키오스크·DAS 단말을 연동해 탐색→이송→분류까지 끊김 없는 자동화 흐름을 완성합니다.',
           },
         ],
       },
@@ -1015,8 +1036,8 @@ export const messages: Record<Language, Messages> = {
       ],
       hybrid: {
         kicker: 'HYBRID SPATIAL ENGINE',
-        title: 'Read identified and unidentified objects as one space.',
-        copy: 'Typical RTLS sees only tagged targets. The Hybrid Spatial Engine reads targets that need identity and targets that move without a tag in the same spatial model. UWB answers who and what; high-performance radar tracks presence and path in real time when there is no tag. On logistics, manufacturing, retail, and healthcare sites — where tagged and untagged subjects share one space — the two streams are time-aligned into one operations view.',
+        title: 'Unite identified, untagged, and DAS sorting flows in one space.',
+        copy: 'Typical RTLS sees only tagged targets. The Hybrid Spatial Engine combines UWB identified positioning, 60GHz high-performance radar tracking, and unified DAS·DPS·RETURN sorting in one spatial model — aligning RTLS, ROBOT, and DAS into end-to-end operational synergy.',
         imageAlt: 'A site where identified objects and unidentified targets are tracked together in one space',
         points: [
           {
@@ -1031,6 +1052,12 @@ export const messages: Record<Language, Messages> = {
               'People, equipment, and movers without tags are detected and tracked by 60GHz FMCW radar. It reads position and motion without asking for identity, so targets you cannot or need not tag are not missed.',
             example: 'Example: warehouse visitors, people crossing a production line, store shoppers, and hospital companions are followed as live untagged tracks.',
           },
+          {
+            title: 'Unified DAS · DPS · RETURN sorting',
+            description:
+              'Manages distribution (DAS), picking (DPS), and return processing (RETURN) in one control UI and terminal stack. Combines heterogeneous RTLS and AMR robotics technologies to maximize search-to-sort synergy.',
+            example: 'Example: items located by UWB and delivered by AMRs are immediately sorted, picked, or returned on one DAS platform.',
+          },
         ],
         merits: [
           {
@@ -1039,28 +1066,28 @@ export const messages: Record<Language, Messages> = {
             example: 'Example: an untagged person in a picking aisle, process corridor, store aisle, or ward hallway is shown as a congestion or collision zone.',
           },
           {
-            title: 'Live fusion',
-            description: 'UWB coordinates and radar tracks are time-aligned into a single operations view, so identified movers and unidentified pedestrians in the same path are visible together.',
-            example: 'Example: if a logistics AGV, process AMR, or hospital transfer cart crosses an untagged person, monitoring and floor screens warn together.',
+            title: 'Heterogeneous tech synergy (RTLS · ROBOT · DAS)',
+            description: 'Fuses UWB coordinates, radar tracks, AMR missions, and DAS sorting results in a single operations view so distinct technologies cut waiting, bottlenecks, and mis-sorts together.',
+            example: 'Example: real-time location (RTLS) → autonomous pickup & transport (ROBOT) → LED/barcode sorting (DAS) run seamlessly.',
           },
           {
-            title: 'Tags only when identity is needed',
-            description: 'Use UWB when you need an ID, and radar when you only need presence and path. The site can run without tagging every person or object.',
-            example: 'Example: regular operators, assets, and medical devices carry tags; visitors, shoppers, and companions are managed by radar path only.',
+            title: 'One-platform DAS · DPS · RETURN management',
+            description: 'Run distribution, picking, and returns on one server and terminal architecture instead of separate point systems — simply switch operating modes per shift.',
+            example: 'Example: run DAS for morning B2B outbound, DPS for afternoon B2C batch picking, and RETURN for inspection and restocking.',
           },
         ],
         cases: [
           {
             title: 'Smart logistics & fulfillment',
-            description: 'Identify cell stock and picking operators with UWB, and track aisle visitors and untagged pallets with radar to cut path conflicts and bottlenecks.',
+            description: 'Identify cell stock and operators with UWB, track untagged paths with radar, and link AMR transport with DAS·DPS sorting and picking to cut bottlenecks and mis-picks.',
           },
           {
             title: 'Smart manufacturing & process control',
-            description: 'Follow WIP, carts, and operators with tags, and read temporary people and loads on the line with radar to prevent AGV/AMR crossings and bottlenecks.',
+            description: 'Follow WIP, carts, and operators with tags, read line traffic with radar to prevent AGV/AMR crossings, and connect material supply with process distribution.',
           },
           {
             title: 'Smart retail & healthcare',
-            description: 'Identify staff, medical devices, and high-value goods, and read shopper or companion flow with radar so crowding, waiting, and asset location run together.',
+            description: 'Run store inventory sorting, RETURN processing, staff/medical-device identification, and untagged visitor flow tracking on one spatial platform.',
           },
         ],
       },
@@ -1088,6 +1115,20 @@ export const messages: Record<Language, Messages> = {
             description:
               'Manual input, issue reporting, and departure locks before confirmation stop errors on the floor. One engine switches seamlessly across DAS (distribution), DPS (picking), and RETURN modes.',
             example: 'Example: run DAS for B2B outbound, DPS for B2C batch picking, and RETURN for inspection and re-sorting on the same terminals.',
+          },
+        ],
+        synergies: [
+          {
+            title: 'Unified DAS · DPS · RETURN management',
+            description: 'Operate distribution, picking, and returns through one control UI and floor terminal system instead of separate silos.',
+          },
+          {
+            title: 'RTLS × DAS synergy',
+            description: 'Links real-time UWB asset lookup and Tag LED guidance with DAS slot distribution and picking to cut search time.',
+          },
+          {
+            title: 'ROBOT (AMR) × DAS synergy',
+            description: 'Connects AMR autonomous pickup and transport with kiosks and DAS terminals for a seamless search-to-sort automation flow.',
           },
         ],
       },

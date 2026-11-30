@@ -158,6 +158,14 @@ export default function Technology() {
               ))}
             </div>
           </div>
+          <div className="tech-hybrid-cases">
+            {t.technology.das.synergies.map((item) => (
+              <article className="tech-hybrid-case" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

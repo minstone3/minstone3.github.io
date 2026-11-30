@@ -389,7 +389,7 @@ h2 { max-width: 22ch; margin-bottom: 0; font-size: clamp(32px, 3.6vw, 56px); lin
 }
 .tech-hybrid-points {
   display: grid;
-  grid-template-rows: 1fr 1fr;
+  grid-auto-rows: 1fr;
   gap: 12px;
 }
 .tech-hybrid-point {
