@@ -1377,6 +1377,13 @@ a.industry:focus-visible { outline: 1px solid var(--mint); outline-offset: 4px; 
   margin-top: auto;
   padding: 8px;
 }
+.tech-das-media {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
 
 .das-supply {
   margin-top: 44px;

@@ -93,6 +93,14 @@ export type Messages = {
       merits: Array<{ title: string; description: string; example: string }>
       cases: Array<{ title: string; description: string }>
     }
+    das: {
+      kicker: string
+      title: string
+      copy: string
+      uiAlt: string
+      terminalAlt: string
+      points: Array<{ title: string; description: string; example: string }>
+    }
     diff: {
       kicker: string
       title: string
@@ -436,7 +444,7 @@ export const messages: Record<Language, Messages> = {
       architecture: [
         { title: 'EDGE SERVER', note: '정제 · 연산', imageAlt: '현장 데이터를 정제하고 연산하는 엣지 서버' },
         { title: 'AI CORE', note: '보정 · 하이브리드 탐지', imageAlt: '위치 보정과 식별·비식별 객체를 계산하는 AI 코어' },
-        { title: 'MIDDLEWARE', note: '레거시 연동', imageAlt: 'WMS·MES·ERP와 연동하는 미들웨어' },
+        { title: 'MIDDLEWARE', note: 'WMS · MES · AMR · DAS 연동', imageAlt: 'WMS·MES·ERP·AMR·DAS와 연동하는 미들웨어' },
         { title: 'ADAPTIVE CLOUD', note: '3D 공간 연산', imageAlt: '3D 공간 연산을 수행하는 어댑티브 클라우드' },
       ],
       hybrid: {
@@ -490,10 +498,37 @@ export const messages: Record<Language, Messages> = {
           },
         ],
       },
+      das: {
+        kicker: 'DAS EXECUTION ENGINE',
+        title: '측위·로봇 실행을 현장 분류·검수까지 연결합니다.',
+        copy: '실시간 위치와 로봇 이송이 끝나면 현장의 분배·피킹·반품이 이어집니다. 오아식스의 DAS 실행 엔진은 REST API·MQTT·SSE로 WMS·MES·AMR 키오스크와 동기화되어 슬롯 단말 표시, LED·바코드 검수, 예외 차단까지 하나의 기술 스택으로 처리합니다.',
+        uiAlt: '분배·피킹·반품 작업을 실시간으로 제어하는 DAS Server 관제 화면',
+        terminalAlt: '슬롯별 분배 수량과 완료 색상을 표시하는 DAS 현장 단말 화면',
+        points: [
+          {
+            title: '한 화면 지시 · 실시간 동기화',
+            description:
+              '출발·도착, 진행 단계, 품목·수량을 관제 UI와 현장 슬롯 단말에 동시에 표시합니다. RTLS 위치·AMR 미션 상태와 실시간으로 맞물려 작업 지시와 실적이 누락 없이 기록됩니다.',
+            example: '예: B2B 매장별 분배 수량과 진행률이 관제 UI·슬롯 단말·AMR 키오스크에 즉시 동기화됩니다.',
+          },
+          {
+            title: 'LED · 바코드 이중 검수',
+            description:
+              '슬롯 색상·LED 안내와 바코드 스캔으로 대상 품목과 수량을 이중 확인합니다. 작업자가 직관적으로 대상 셀을 식별해 오피킹률을 95% 이상 줄입니다.',
+            example: '예: 바코드 스캔 즉시 해당 목적지 슬롯이 점등되고, 수량 확인 후 완료 색상으로 전환됩니다.',
+          },
+          {
+            title: '예외 즉시 대응 · 3모드 통합 엔진',
+            description:
+              '수동 입력·문제 보고와 확인 전 출발 금지 로직으로 현장 오류를 사전 차단합니다. 단일 엔진에서 DAS(분배)·DPS(피킹)·RETURN(반품) 모드를 현장 조건에 맞게 전환 운영합니다.',
+            example: '예: B2B 출고는 DAS, B2C 배치 피킹은 DPS, 반품 검수·재분류는 RETURN 모드로 동일 단말에서 처리합니다.',
+          },
+        ],
+      },
       diff: {
         kicker: 'Differentiation',
         title: '차별화',
-        intro: '비콘·RFID 및 태그 전용 UWB RTLS 대비 오아식스만의 세 가지 경쟁 우위. 식별은 UWB로, 비식별 실시간 추적은 고성능 레이더로 보완합니다.',
+        intro: '비콘·RFID 및 태그 전용 UWB RTLS 대비 오아식스만의 세 가지 경쟁 우위. 식별은 UWB로, 비식별 실시간 추적은 고성능 레이더로, 현장 실행은 AMR·DAS로 완성합니다.',
         items: [
           {
             title: '정밀도 · NLOS 대응',
@@ -504,13 +539,13 @@ export const messages: Record<Language, Messages> = {
           {
             title: '원스톱 통합 공급',
             description:
-              '측위 하드웨어와 소프트웨어를 서로 다른 벤더에서 조합하면 연동 비용과 책임 소재 문제가 생깁니다. 앵커·태그·디스플레이·AI 플랫폼을 단일 아키텍처로 공급해 구축과 유지 부담을 줄입니다.',
+              '측위 하드웨어, 로봇 관제, 분류 소프트웨어를 서로 다른 벤더에서 조합하면 연동 비용과 책임 소재 문제가 생깁니다. 앵커·태그·디스플레이·DAS 단말·AI 플랫폼을 단일 아키텍처로 공급해 구축과 유지 부담을 줄입니다.',
             imageAlt: '앵커·태그·디스플레이가 하나의 플랫폼으로 연결된 구성',
           },
           {
             title: '현장 표시 · 실행 연결',
             description:
-              '대부분의 RTLS는 위치를 관제 화면에만 보여줍니다. E-paper Spatial Tag와 Spatial Dashboard가 현장에서 직접 정보를 표시하고 점등 제어까지 수행해 위치 데이터가 곧바로 작업 지시로 이어집니다.',
+              '대부분의 RTLS는 위치를 관제 화면에만 보여줍니다. E-paper Spatial Tag, Spatial Dashboard, DAS 단말이 현장에서 직접 작업 지시·분류 수량·점등 제어를 수행해 위치 데이터가 곧바로 실행으로 이어집니다.',
             imageAlt: '선반의 E-paper 태그와 Spatial Dashboard로 작업 지시를 확인하는 현장',
           },
         ],
@@ -975,7 +1010,7 @@ export const messages: Record<Language, Messages> = {
       architecture: [
         { title: 'EDGE SERVER', note: 'Cleanse · Compute', imageAlt: 'Edge server refining and computing field data' },
         { title: 'AI CORE', note: 'Correct · Hybrid detection', imageAlt: 'AI core correcting location and detecting identified and unidentified objects' },
-        { title: 'MIDDLEWARE', note: 'Legacy Integration', imageAlt: 'Middleware connecting WMS, MES, and ERP' },
+        { title: 'MIDDLEWARE', note: 'WMS · MES · AMR · DAS Link', imageAlt: 'Middleware connecting WMS, MES, ERP, AMR, and DAS' },
         { title: 'ADAPTIVE CLOUD', note: '3D Spatial Compute', imageAlt: 'Adaptive cloud performing 3D spatial compute' },
       ],
       hybrid: {
@@ -1029,10 +1064,37 @@ export const messages: Record<Language, Messages> = {
           },
         ],
       },
+      das: {
+        kicker: 'DAS EXECUTION ENGINE',
+        title: 'Connect positioning and robotics straight to floor sorting and verification.',
+        copy: 'Once real-time positioning and robot transfer reach the floor, distribution, picking, and returns follow. OAXIS’s DAS execution engine syncs with WMS, MES, and the AMR kiosk via REST API, MQTT, and SSE to handle slot terminal display, LED and barcode verification, and exception blocking in one stack.',
+        uiAlt: 'DAS Server control UI directing distribution, picking, and return jobs in real time',
+        terminalAlt: 'DAS floor terminal displaying per-slot distribution quantities and completion colors',
+        points: [
+          {
+            title: 'Single-screen guidance · live sync',
+            description:
+              'Displays origin, destination, step progress, item, and quantity on the control UI and floor slot terminals at the same time. Syncs live with RTLS coordinates and AMR mission status so every order and result is recorded.',
+            example: 'Example: B2B store distribution quantities and completion rates stay synced across the control UI, slot terminals, and AMR kiosk.',
+          },
+          {
+            title: 'Dual LED · barcode verification',
+            description:
+              'Verifies target items and quantities through slot color/LED guidance and barcode scans. Operators spot the exact target cell immediately, cutting mis-picks by 95% or more.',
+            example: 'Example: scanning a barcode lights up the matching destination slot and switches its color once quantity is confirmed.',
+          },
+          {
+            title: 'Instant exception control · 3-mode engine',
+            description:
+              'Manual input, issue reporting, and departure locks before confirmation stop errors on the floor. One engine switches seamlessly across DAS (distribution), DPS (picking), and RETURN modes.',
+            example: 'Example: run DAS for B2B outbound, DPS for B2C batch picking, and RETURN for inspection and re-sorting on the same terminals.',
+          },
+        ],
+      },
       diff: {
         kicker: 'Differentiation',
         title: 'Differentiation',
-        intro: 'Three advantages of OAXIS versus beacon/RFID and tag-only UWB RTLS. Identity comes from UWB; real-time tracking of untagged targets is completed by high-performance radar.',
+        intro: 'Three advantages of OAXIS versus beacon/RFID and tag-only UWB RTLS. Identity comes from UWB, untagged tracking from high-performance radar, and floor execution from AMR and DAS.',
         items: [
           {
             title: 'Precision · NLOS handling',
@@ -1043,13 +1105,13 @@ export const messages: Record<Language, Messages> = {
           {
             title: 'One-stop integrated supply',
             description:
-              'Mixing positioning hardware and software from different vendors creates integration cost and accountability gaps. We supply anchors, tags, displays, and the AI platform as one architecture to cut deployment and maintenance burden.',
+              'Mixing positioning hardware, robot control, and sorting software from different vendors creates integration cost and accountability gaps. We supply anchors, tags, displays, DAS terminals, and the AI platform as one architecture.',
             imageAlt: 'Anchors, tags, and displays connected into one platform',
           },
           {
             title: 'On-site display · execution link',
             description:
-              'Most RTLS only show location on a monitoring screen. E-paper Spatial Tags and Spatial Dashboards display information on the floor and drive lighting, so location data becomes a work instruction immediately.',
+              'Most RTLS only show location on a monitoring screen. E-paper Spatial Tags, Spatial Dashboards, and DAS terminals display work orders, sorting counts, and LED cues directly on the floor.',
             imageAlt: 'A site where shelf e-paper tags and a Spatial Dashboard confirm work instructions',
           },
         ],

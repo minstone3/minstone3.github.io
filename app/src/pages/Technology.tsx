@@ -7,6 +7,8 @@ import hybridRadarImage from '../assets/tech-hybrid-radar.jpg'
 import precisionImage from '../assets/tech-precision.jpg'
 import onestopImage from '../assets/tech-onestop.jpg'
 import onsiteImage from '../assets/tech-onsite.jpg'
+import dasUiImage from '../assets/das-ui.png'
+import dasTerminalImage from '../assets/das-terminal.png'
 import { useLanguage } from '../i18n/LanguageContext'
 
 const architectureImages = [edgeServerImage, aiCoreImage, middlewareImage, adaptiveCloudImage]
@@ -126,6 +128,35 @@ export default function Technology() {
                 <p className="tech-hybrid-example">{merit.example}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section tech-das" aria-labelledby="tech-das-title">
+        <div className="wrap">
+          <div className="products-head">
+            <p className="product-kicker mono">{t.technology.das.kicker}</p>
+            <h2 id="tech-das-title">{t.technology.das.title}</h2>
+            <p className="section-intro software-intro">{t.technology.das.copy}</p>
+          </div>
+          <div className="tech-hybrid-grid">
+            <div className="tech-das-media">
+              <figure className="das-ui-frame">
+                <img src={dasUiImage} alt={t.technology.das.uiAlt} />
+              </figure>
+              <figure className="das-terminal-frame">
+                <img src={dasTerminalImage} alt={t.technology.das.terminalAlt} />
+              </figure>
+            </div>
+            <div className="tech-hybrid-points">
+              {t.technology.das.points.map((point) => (
+                <article className="tech-hybrid-point" key={point.title}>
+                  <h3>{point.title}</h3>
+                  <p>{point.description}</p>
+                  <p className="tech-hybrid-example">{point.example}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
