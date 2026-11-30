@@ -753,6 +753,7 @@ h2 { max-width: 22ch; margin-bottom: 0; font-size: clamp(32px, 3.6vw, 56px); lin
 .sys-row-3 { grid-template-columns: repeat(3, 1fr); }
 .sys-row-4 { grid-template-columns: repeat(4, 1fr); }
 .sys-row-5 { grid-template-columns: repeat(5, 1fr); }
+.sys-row-6 { grid-template-columns: repeat(6, 1fr); }
 .sys-box {
   display: flex;
   flex-direction: column;
@@ -1909,6 +1910,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   .sys-row-3,
   .sys-row-4,
   .sys-row-5,
+  .sys-row-6,
   .soft-arch-mid,
   .soft-arch-core { grid-template-columns: 1fr 1fr; }
   .product-card.is-wide { grid-template-columns: 1fr; }
@@ -1947,6 +1949,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   .sys-row-3,
   .sys-row-4,
   .sys-row-5,
+  .sys-row-6,
   .soft-arch-mid,
   .soft-arch-core { grid-template-columns: 1fr; }
   .industry {

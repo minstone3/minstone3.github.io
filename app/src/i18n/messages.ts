@@ -253,7 +253,7 @@ export const messages: Record<Language, Messages> = {
       software: {
         kicker: 'SOFTWARE',
         title: '위치에서 미션까지',
-        intro: '시스템 구성이 업무 지시와 현장 위치를 잇고, Robot IMS가 그 좌표로 차량과 작업을 운영합니다.',
+        intro: '시스템 구성이 업무 지시·현장 위치·분류를 잇고, Robot IMS와 DAS가 차량과 현장 작업을 운영합니다.',
         nav: [
           { id: 'software-system', title: 'System Architecture' },
           { id: 'software-robot', title: 'Robot IMS' },
@@ -261,9 +261,9 @@ export const messages: Record<Language, Messages> = {
         system: {
           kicker: 'SYSTEM ARCHITECTURE',
           title: '공간 지능 솔루션',
-          intro: 'REST API · MQTT · SSE로 네 계층을 연결합니다. 지시와 미션은 아래로, 위치와 상태는 위로 흐릅니다.',
-          down: '지시 · 미션 ↓',
-          up: '↑ 위치 · 상태',
+          intro: 'REST API · MQTT · SSE로 네 계층을 연결합니다. 업무 지시·미션·분배는 아래로, 위치·상태·분류 실적은 위로 흐릅니다.',
+          down: '지시 · 미션 · 분배 ↓',
+          up: '↑ 위치 · 상태 · 실적',
           foot: '',
           layers: [
             {
@@ -281,6 +281,7 @@ export const messages: Record<Language, Messages> = {
               title: 'APP & DATA',
               items: [
                 { name: 'LOCKER FRONTEND', note: '픽업 UX' },
+                { name: 'DAS SERVER', note: 'DAS · DPS · RETURN 관제' },
                 { name: 'CENTRAL SERVER', note: '비즈니스 로직' },
                 { name: 'BACKEND MANAGER', note: '관리 콘솔 · API' },
                 { name: 'MONGODB', note: '위치 로그 · 속성' },
@@ -293,6 +294,7 @@ export const messages: Record<Language, Messages> = {
               items: [
                 { name: 'API LAYER', note: 'API Gateway · Flask API' },
                 { name: 'MESSAGE & RTLS', note: 'RTLS Broker · Socket Daemon' },
+                { name: 'DAS INTERFACE', note: '셀 배분 · 점등 · 바코드 연동' },
                 { name: 'REALTIME STREAM', note: 'SSE · Bridge/Codec · Web Tracker' },
               ],
             },
@@ -304,6 +306,7 @@ export const messages: Record<Language, Messages> = {
                 { name: 'SPATIAL TAG', note: '위치 신호 송신' },
                 { name: 'SPATIAL ANCHOR', note: '위치 기준점' },
                 { name: 'AMR · AGV', note: '미션 수신 · 실행' },
+                { name: 'DAS TERMINAL · KIOSK', note: '슬롯 표시 · 바코드 · LED' },
                 { name: 'FIELD DEVICES', note: '로봇 · Signage' },
               ],
             },
@@ -762,7 +765,7 @@ export const messages: Record<Language, Messages> = {
       software: {
         kicker: 'SOFTWARE',
         title: 'From location to mission',
-        intro: 'The system stack links work orders with floor locations, and Robot IMS runs vehicles and jobs from those coordinates.',
+        intro: 'The system stack links work orders, floor locations, and sorting, while Robot IMS and DAS run vehicles and floor jobs.',
         nav: [
           { id: 'software-system', title: 'System Architecture' },
           { id: 'software-robot', title: 'Robot IMS' },
@@ -770,9 +773,9 @@ export const messages: Record<Language, Messages> = {
         system: {
           kicker: 'SYSTEM ARCHITECTURE',
           title: 'Spatial Intelligence system',
-          intro: 'REST API, MQTT, and SSE connect four layers. Work orders and missions flow down. Location and status flow up.',
-          down: 'Orders · missions ↓',
-          up: '↑ Location · status',
+          intro: 'REST API, MQTT, and SSE connect four layers. Work orders, missions, and sorting flow down. Location, status, and results flow up.',
+          down: 'Orders · missions · sorting ↓',
+          up: '↑ Location · status · results',
           foot: '',
           layers: [
             {
@@ -790,6 +793,7 @@ export const messages: Record<Language, Messages> = {
               title: 'APP & DATA',
               items: [
                 { name: 'LOCKER FRONTEND', note: 'Pickup UX' },
+                { name: 'DAS SERVER', note: 'DAS · DPS · RETURN control' },
                 { name: 'CENTRAL SERVER', note: 'Business logic' },
                 { name: 'BACKEND MANAGER', note: 'Admin console · API' },
                 { name: 'MONGODB', note: 'Location logs · attributes' },
@@ -802,6 +806,7 @@ export const messages: Record<Language, Messages> = {
               items: [
                 { name: 'API LAYER', note: 'API Gateway · Flask API' },
                 { name: 'MESSAGE & RTLS', note: 'RTLS Broker · Socket Daemon' },
+                { name: 'DAS INTERFACE', note: 'Cell assort · LED · barcode sync' },
                 { name: 'REALTIME STREAM', note: 'SSE · Bridge/Codec · Web Tracker' },
               ],
             },
@@ -813,6 +818,7 @@ export const messages: Record<Language, Messages> = {
                 { name: 'SPATIAL TAG', note: 'Location signal' },
                 { name: 'SPATIAL ANCHOR', note: 'Location reference' },
                 { name: 'AMR · AGV', note: 'Receive and run missions' },
+                { name: 'DAS TERMINAL · KIOSK', note: 'Slot display · barcode · LED' },
                 { name: 'FIELD DEVICES', note: 'Robots · signage' },
               ],
             },
