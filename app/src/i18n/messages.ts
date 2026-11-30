@@ -48,6 +48,12 @@ export type Messages = {
         intro: string
         items: Array<{ title: string; description: string; imageAlt: string }>
       }
+      das: {
+        kicker: string
+        title: string
+        intro: string
+        items: Array<{ title: string; description: string; imageAlt: string }>
+      }
       system: {
         kicker: string
         title: string
@@ -252,15 +258,16 @@ export const messages: Record<Language, Messages> = {
       hardware: 'Hardware',
       software: {
         kicker: 'SOFTWARE',
-        title: '위치에서 미션까지',
-        intro: '시스템 구성이 업무 지시·현장 위치·분류를 잇고, Robot IMS와 DAS가 차량과 현장 작업을 운영합니다.',
+        title: '위치에서 미션, 분류까지',
+        intro: '시스템 구성이 업무 지시·현장 위치·분류를 잇고, Robot IMS와 DAS 소프트웨어가 차량·피킹·분배·반품 작업을 운영합니다.',
         nav: [
           { id: 'software-system', title: 'System Architecture' },
           { id: 'software-robot', title: 'Robot IMS' },
+          { id: 'software-das', title: 'DAS Software' },
         ],
         system: {
           kicker: 'SYSTEM ARCHITECTURE',
-          title: '공간 지능 솔루션',
+          title: '공간 지능 · 로봇 · DAS 통합 솔루션',
           intro: 'REST API · MQTT · SSE로 네 계층을 연결합니다. 업무 지시·미션·분배는 아래로, 위치·상태·분류 실적은 위로 흐릅니다.',
           down: '지시 · 미션 · 분배 ↓',
           up: '↑ 위치 · 상태 · 실적',
@@ -329,6 +336,32 @@ export const messages: Record<Language, Messages> = {
               description:
                 '픽업·추가·빼기를 로봇 화면에서 순서대로 마무리합니다. LED가 대상 카트를 표시하고, 수량을 확인한 뒤 작업을 완료합니다. 현장 피킹의 오피킹률을 95% 이상 줄입니다.',
               imageAlt: '픽업·추가·빼기 단계와 이동 경로가 표시된 AMR 키오스크',
+            },
+          ],
+        },
+        das: {
+          kicker: 'DAS SOFTWARE',
+          title: '분배·피킹·반품을 관제 UI와 현장 단말로 연결합니다.',
+          intro:
+            'DAS Server 관제 UI가 작업 지시와 진행률을 관리하고, 현장 슬롯 단말이 색상·수량·상품 이미지를 즉시 안내해 오피킹률을 95% 이상 줄입니다.',
+          items: [
+            {
+              title: 'DAS (분배 지원)',
+              description:
+                'B2B 매장·목적지별 출고 분배 작업을 지시하고 진행 상태를 실시간으로 관리합니다. 현장 슬롯 단말에 분배 수량과 완료 색상을 표시해 오분류를 방지합니다.',
+              imageAlt: 'B2B 매장 출고 작업과 셀 분배 상태를 관리하는 DAS 관제 UI 화면',
+            },
+            {
+              title: 'DPS (피킹 지원)',
+              description:
+                'B2C 배치 오더와 피킹 진행률을 한 화면에서 모니터링합니다. 피킹 위치(슬롯)별 품명과 수량을 표시하고 완료 처리 즉시 다음 피킹으로 이어집니다.',
+              imageAlt: 'B2C 출고 피킹 작업과 배치별 진행률을 관리하는 DPS 관제 UI 화면',
+            },
+            {
+              title: 'RETURN (반품 처리)',
+              description:
+                '반품 검수 수량과 셀별 반품 이력을 관제 UI에서 통합 관리합니다. 슬롯 단말에 반품 상품 이미지와 수량을 표시해 재입고·재분류 위치를 정확히 안내합니다.',
+              imageAlt: '반품 검수 수량과 셀별 반품 상품을 관리하는 RETURN 관제 UI 화면',
             },
           ],
         },
@@ -764,15 +797,16 @@ export const messages: Record<Language, Messages> = {
       hardware: 'Hardware',
       software: {
         kicker: 'SOFTWARE',
-        title: 'From location to mission',
-        intro: 'The system stack links work orders, floor locations, and sorting, while Robot IMS and DAS run vehicles and floor jobs.',
+        title: 'From location to mission and sorting',
+        intro: 'The system stack links work orders, floor locations, and sorting, while Robot IMS and DAS software run vehicles, picking, distribution, and returns.',
         nav: [
           { id: 'software-system', title: 'System Architecture' },
           { id: 'software-robot', title: 'Robot IMS' },
+          { id: 'software-das', title: 'DAS Software' },
         ],
         system: {
           kicker: 'SYSTEM ARCHITECTURE',
-          title: 'Spatial Intelligence system',
+          title: 'Spatial Intelligence · Robot · DAS system',
           intro: 'REST API, MQTT, and SSE connect four layers. Work orders, missions, and sorting flow down. Location, status, and results flow up.',
           down: 'Orders · missions · sorting ↓',
           up: '↑ Location · status · results',
@@ -841,6 +875,32 @@ export const messages: Record<Language, Messages> = {
               description:
                 'Finish pickup, add, and remove in order on the robot screen. An LED marks the target cart, the quantity is confirmed, and the job is closed. Mis-picks on the floor drop by 95% or more.',
               imageAlt: 'AMR kiosk showing pickup, add, and remove steps with the travel route',
+            },
+          ],
+        },
+        das: {
+          kicker: 'DAS SOFTWARE',
+          title: 'Distribution, picking, and returns through one control UI and floor terminal.',
+          intro:
+            'The DAS Server control UI directs jobs and tracks progress while floor slot terminals display colors, quantities, and item images to cut mis-picks by 95% or more.',
+          items: [
+            {
+              title: 'DAS (Distribution Assist)',
+              description:
+                'Directs B2B store outbound distribution and tracks cell progress in real time. Floor slot terminals show per-destination quantities and completion colors to prevent mis-sorts.',
+              imageAlt: 'DAS control UI managing B2B store outbound orders and cell distribution status',
+            },
+            {
+              title: 'DPS (Digital Picking)',
+              description:
+                'Monitors B2C batch orders and picking completion rates on one screen. Displays item names and quantities per slot and advances immediately upon confirmation.',
+              imageAlt: 'DPS control UI managing B2C outbound picking batches and progress rates',
+            },
+            {
+              title: 'RETURN (Return Processing)',
+              description:
+                'Manages return inspection counts and per-cell history in the control UI. Displays returned item images and quantities on each slot to guide restocking and re-sorting.',
+              imageAlt: 'RETURN control UI managing return inspection counts and per-cell returned items',
             },
           ],
         },

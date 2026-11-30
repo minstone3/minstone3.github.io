@@ -706,6 +706,7 @@ h2 { max-width: 22ch; margin-bottom: 0; font-size: clamp(32px, 3.6vw, 56px); lin
 #software,
 #software-architecture,
 #software-robot,
+#software-das,
 #software-system,
 #software-pipeline { scroll-margin-top: calc(var(--header-h) + 12px); }
 .software-intro { max-width: 52em; margin-top: 14px; }
@@ -718,7 +719,8 @@ h2 { max-width: 22ch; margin-bottom: 0; font-size: clamp(32px, 3.6vw, 56px); lin
   letter-spacing: -.05em;
 }
 #software-robot h3,
-#software-system h3 { max-width: none; white-space: nowrap; }
+#software-das h3,
+#software-system h3 { max-width: none; white-space: normal; }
 .sys-flow {
   display: flex;
   flex-wrap: wrap;

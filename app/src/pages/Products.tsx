@@ -7,11 +7,15 @@ import cartStandardImage from '../assets/robot-cart-standard.jpeg'
 import cartDisplayImage from '../assets/robot-cart-display.jpg'
 import robotImsImage from '../assets/robot-ims.png'
 import robotKioskImage from '../assets/robot-kiosk.png'
+import dasUiImage from '../assets/das-ui.png'
+import dpsUiImage from '../assets/dps-ui.png'
+import returnUiImage from '../assets/return-ui.png'
 import { useLanguage } from '../i18n/LanguageContext'
 
 const productImages = [anchorImage, tagImage, dashboardImage]
 const cartImages = [cartStandardImage, cartDisplayImage]
 const robotSoftwareImages = [robotImsImage, robotKioskImage]
+const dasSoftwareImages = [dasUiImage, dpsUiImage, returnUiImage]
 
 export default function Products() {
   const { t } = useLanguage()
@@ -129,6 +133,26 @@ export default function Products() {
                   </div>
                   <figure className="soft-detail-image is-ui">
                     <img src={robotSoftwareImages[index]} alt={item.imageAlt} />
+                  </figure>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="soft-detail" id="software-das">
+            <p className="product-kicker mono">{software.das.kicker}</p>
+            <h3>{software.das.title}</h3>
+            <p className="soft-detail-lead">{software.das.intro}</p>
+            <div className="soft-detail-grid">
+              {software.das.items.map((item, index) => (
+                <article className="soft-detail-item" key={item.title}>
+                  <div className="soft-detail-copy">
+                    <span className="mono">{String(index + 1).padStart(2, '0')}</span>
+                    <h4>{item.title}</h4>
+                    <p>{item.description}</p>
+                  </div>
+                  <figure className="soft-detail-image is-ui">
+                    <img src={dasSoftwareImages[index]} alt={item.imageAlt} />
                   </figure>
                 </article>
               ))}
