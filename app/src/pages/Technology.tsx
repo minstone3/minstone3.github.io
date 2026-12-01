@@ -1,13 +1,14 @@
-import { Fragment } from 'react'
-import edgeServerImage from '../assets/tech-edge.jpg'
-import aiCoreImage from '../assets/tech-ai-core.jpg'
-import middlewareImage from '../assets/tech-middleware.jpg'
-import adaptiveCloudImage from '../assets/tech-cloud.jpg'
-import hybridRadarImage from '../assets/tech-hybrid-radar.jpg'
-import precisionImage from '../assets/tech-precision.jpg'
-import onestopImage from '../assets/tech-onestop.jpg'
-import onsiteImage from '../assets/tech-onsite.jpg'
-import dasUiImage from '../assets/das-ui.png'
+import { Fragment, useState } from 'react'
+import ImageLightbox, { type LightboxImage } from '../components/ImageLightbox'
+import edgeServerImage from '../assets/tech-edge.webp'
+import aiCoreImage from '../assets/tech-ai-core.webp'
+import middlewareImage from '../assets/tech-middleware.webp'
+import adaptiveCloudImage from '../assets/tech-cloud.webp'
+import hybridRadarImage from '../assets/tech-hybrid-radar.webp'
+import precisionImage from '../assets/tech-precision.webp'
+import onestopImage from '../assets/tech-onestop.webp'
+import onsiteImage from '../assets/tech-onsite.webp'
+import dasUiImage from '../assets/das-ui.webp'
 import dasTerminalImage from '../assets/das-terminal.png'
 import { useLanguage } from '../i18n/LanguageContext'
 
@@ -44,6 +45,7 @@ function DiffIcon({ index }: { index: number }) {
 
 export default function Technology() {
   const { t } = useLanguage()
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null)
 
   return (
     <>
@@ -77,7 +79,7 @@ export default function Technology() {
                 {index > 0 && <i />}
                 <article className="architecture-node">
                   <figure className="architecture-image">
-                    <img src={architectureImages[index]} alt={layer.imageAlt} />
+                    <img src={architectureImages[index]} alt={layer.imageAlt} loading="lazy" decoding="async" />
                   </figure>
                   <div className="architecture-copy">
                     {layer.title}
@@ -100,7 +102,7 @@ export default function Technology() {
           </div>
           <div className="tech-hybrid-grid">
             <figure className="tech-hybrid-visual">
-              <img src={hybridRadarImage} alt={t.technology.hybrid.imageAlt} />
+              <img src={hybridRadarImage} alt={t.technology.hybrid.imageAlt} loading="lazy" decoding="async" />
             </figure>
             <div className="tech-hybrid-points">
               {t.technology.hybrid.points.map((point) => (
@@ -141,11 +143,55 @@ export default function Technology() {
           </div>
           <div className="tech-hybrid-grid">
             <div className="tech-das-media">
-              <figure className="das-ui-frame">
-                <img src={dasUiImage} alt={t.technology.das.uiAlt} />
+              <figure
+                className="das-ui-frame is-zoomable"
+                role="button"
+                tabIndex={0}
+                title={t.lightbox.zoomHint}
+                onClick={() =>
+                  setLightbox({
+                    src: dasUiImage,
+                    alt: t.technology.das.uiAlt,
+                    caption: t.solutions.das.uiLabel,
+                  })
+                }
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    setLightbox({
+                      src: dasUiImage,
+                      alt: t.technology.das.uiAlt,
+                      caption: t.solutions.das.uiLabel,
+                    })
+                  }
+                }}
+              >
+                <img src={dasUiImage} alt={t.technology.das.uiAlt} loading="lazy" decoding="async" />
               </figure>
-              <figure className="das-terminal-frame">
-                <img src={dasTerminalImage} alt={t.technology.das.terminalAlt} />
+              <figure
+                className="das-terminal-frame is-zoomable"
+                role="button"
+                tabIndex={0}
+                title={t.lightbox.zoomHint}
+                onClick={() =>
+                  setLightbox({
+                    src: dasTerminalImage,
+                    alt: t.technology.das.terminalAlt,
+                    caption: t.solutions.das.terminalLabel,
+                  })
+                }
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    setLightbox({
+                      src: dasTerminalImage,
+                      alt: t.technology.das.terminalAlt,
+                      caption: t.solutions.das.terminalLabel,
+                    })
+                  }
+                }}
+              >
+                <img src={dasTerminalImage} alt={t.technology.das.terminalAlt} loading="lazy" decoding="async" />
               </figure>
             </div>
             <div className="tech-hybrid-points">
@@ -187,13 +233,14 @@ export default function Technology() {
                   <p>{item.description}</p>
                 </div>
                 <figure className="diff-image">
-                  <img src={diffImages[index]} alt={item.imageAlt} />
+                  <img src={diffImages[index]} alt={item.imageAlt} loading="lazy" decoding="async" />
                 </figure>
               </article>
             ))}
           </div>
         </div>
       </section>
+      <ImageLightbox image={lightbox} onClose={() => setLightbox(null)} />
     </>
   )
 }

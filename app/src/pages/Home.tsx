@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
-import heroImage from '../assets/home-hero.jpg'
-import logisticsImage from '../assets/solution-logistics.jpg'
-import manufacturingImage from '../assets/solution-manufacturing.jpg'
-import retailHealthcareImage from '../assets/solution-retail-healthcare.jpg'
-import robotAmrImage from '../assets/robot-amr.jpg'
+import heroImage from '../assets/home-hero.webp'
+import logisticsImage from '../assets/solution-logistics.webp'
+import manufacturingImage from '../assets/solution-manufacturing.webp'
+import retailHealthcareImage from '../assets/solution-retail-healthcare.webp'
+import robotAmrImage from '../assets/robot-amr.webp'
 import dasTerminalImage from '../assets/das-terminal.png'
 import dpsTerminalImage from '../assets/dps-terminal.png'
 import returnTerminalImage from '../assets/return-terminal.png'
@@ -21,7 +21,7 @@ export default function Home() {
     <>
       <section className="hero page-fill" aria-labelledby="hero-title">
         <figure className="hero-visual">
-          <img src={heroImage} alt={t.home.visualAlt} />
+          <img src={heroImage} alt={t.home.visualAlt} fetchPriority="high" decoding="async" />
         </figure>
         <div className="wrap">
           <div className="hero-copy-col">
@@ -60,7 +60,7 @@ export default function Home() {
           </div>
           <div className="robot-stage">
             <figure className="robot-visual">
-              <img src={robotAmrImage} alt={robot.imageAlt} />
+              <img src={robotAmrImage} alt={robot.imageAlt} loading="lazy" decoding="async" />
             </figure>
             <ol className="robot-loop">
               {robot.loop.map((step) => (
@@ -102,7 +102,7 @@ export default function Home() {
                 </div>
                 <p>{item.summary}</p>
                 <figure className="das-terminal-frame is-compact">
-                  <img src={dasTerminalImages[index]} alt={item.terminalAlt} />
+                  <img src={dasTerminalImages[index]} alt={item.terminalAlt} loading="lazy" decoding="async" />
                 </figure>
               </Link>
             ))}
@@ -129,7 +129,7 @@ export default function Home() {
             {t.solutions.items.map((item, index) => (
               <Link className="industry" to="/solutions#industries" key={item.number}>
                 <figure className="industry-image">
-                  <img src={solutionImages[index]} alt={item.imageAlt} />
+                  <img src={solutionImages[index]} alt={item.imageAlt} loading="lazy" decoding="async" />
                 </figure>
                 <span className="industry-number">{item.number}</span>
                 <div>

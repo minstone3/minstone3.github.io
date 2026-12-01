@@ -9,20 +9,29 @@ export default function Header() {
   const location = useLocation()
   const navigate = useNavigate()
   const [productsOpen, setProductsOpen] = useState(false)
+  const [solutionsOpen, setSolutionsOpen] = useState(false)
   const productsMenuRef = useRef<HTMLDivElement>(null)
+  const solutionsMenuRef = useRef<HTMLDivElement>(null)
   const productsActive = location.pathname.startsWith('/products')
+  const solutionsActive = location.pathname.startsWith('/solutions')
   const hash = location.hash
 
   useEffect(() => {
-    if (!productsOpen) return
+    if (!productsOpen && !solutionsOpen) return
 
     const onPointerDown = (event: PointerEvent) => {
-      if (!productsMenuRef.current?.contains(event.target as Node)) {
+      if (productsOpen && !productsMenuRef.current?.contains(event.target as Node)) {
         setProductsOpen(false)
+      }
+      if (solutionsOpen && !solutionsMenuRef.current?.contains(event.target as Node)) {
+        setSolutionsOpen(false)
       }
     }
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setProductsOpen(false)
+      if (event.key === 'Escape') {
+        setProductsOpen(false)
+        setSolutionsOpen(false)
+      }
     }
 
     document.addEventListener('pointerdown', onPointerDown)
@@ -31,7 +40,7 @@ export default function Header() {
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [productsOpen])
+  }, [productsOpen, solutionsOpen])
 
   return (
     <header className="site-header">
@@ -51,6 +60,7 @@ export default function Header() {
               aria-haspopup="true"
               aria-controls="products-menu"
               onClick={() => {
+                setSolutionsOpen(false)
                 setProductsOpen((open) => !open)
                 if (location.pathname !== '/products') {
                   navigate('/products')
@@ -121,9 +131,47 @@ export default function Header() {
           <NavLink to="/technology" className={({ isActive }) => (isActive ? 'active' : undefined)}>
             {t.nav.technology}
           </NavLink>
-          <NavLink to="/solutions" className={({ isActive }) => (isActive ? 'active' : undefined)}>
-            {t.nav.solutions}
-          </NavLink>
+          <div className="nav-item" ref={solutionsMenuRef}>
+            <button
+              type="button"
+              className={solutionsActive || solutionsOpen ? 'active' : undefined}
+              aria-expanded={solutionsOpen}
+              aria-haspopup="true"
+              aria-controls="solutions-menu"
+              onClick={() => {
+                setProductsOpen(false)
+                setSolutionsOpen((open) => !open)
+                if (location.pathname !== '/solutions') {
+                  navigate('/solutions')
+                }
+              }}
+            >
+              {t.nav.solutions}
+            </button>
+            <div
+              className="nav-menu"
+              id="solutions-menu"
+              hidden={!solutionsOpen}
+              role="menu"
+              aria-label={t.nav.solutionsMenuAria}
+            >
+              {t.nav.solutionsNav.map((item, index) => (
+                <NavLink
+                  key={item.id}
+                  to={`/solutions#${item.id}`}
+                  role="menuitem"
+                  className={() =>
+                    solutionsActive && (hash === `#${item.id}` || (index === 0 && hash === ''))
+                      ? 'active'
+                      : undefined
+                  }
+                  onClick={() => setSolutionsOpen(false)}
+                >
+                  {item.title}
+                </NavLink>
+              ))}
+            </div>
+          </div>
           <NavLink to="/news" className={({ isActive }) => (isActive ? 'active' : undefined)}>
             {t.nav.news}
           </NavLink>

@@ -1,18 +1,19 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import logisticsImage from '../assets/solution-logistics.jpg'
-import manufacturingImage from '../assets/solution-manufacturing.jpg'
-import retailHealthcareImage from '../assets/solution-retail-healthcare.jpg'
-import scaleImage from '../assets/solution-scale.jpg'
-import robotAmrImage from '../assets/robot-amr.jpg'
-import robotCartImage from '../assets/robot-cart.jpg'
-import robotImsImage from '../assets/robot-ims.png'
-import robotKioskImage from '../assets/robot-kiosk.png'
-import dasUiImage from '../assets/das-ui.png'
+import ImageLightbox, { type LightboxImage } from '../components/ImageLightbox'
+import logisticsImage from '../assets/solution-logistics.webp'
+import manufacturingImage from '../assets/solution-manufacturing.webp'
+import retailHealthcareImage from '../assets/solution-retail-healthcare.webp'
+import scaleImage from '../assets/solution-scale.webp'
+import robotAmrImage from '../assets/robot-amr.webp'
+import robotCartImage from '../assets/robot-cart.webp'
+import robotImsImage from '../assets/robot-ims.webp'
+import robotKioskImage from '../assets/robot-kiosk.webp'
+import dasUiImage from '../assets/das-ui.webp'
 import dasTerminalImage from '../assets/das-terminal.png'
-import dpsUiImage from '../assets/dps-ui.png'
+import dpsUiImage from '../assets/dps-ui.webp'
 import dpsTerminalImage from '../assets/dps-terminal.png'
-import returnUiImage from '../assets/return-ui.png'
+import returnUiImage from '../assets/return-ui.webp'
 import returnTerminalImage from '../assets/return-terminal.png'
 import { useLanguage } from '../i18n/LanguageContext'
 
@@ -27,8 +28,12 @@ const dasMedia = [
 export default function Solutions() {
   const { t } = useLanguage()
   const { hash } = useLocation()
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null)
+  const [activeDasIndex, setActiveDasIndex] = useState(0)
   const robot = t.solutions.robot
   const das = t.solutions.das
+  const activeDas = das.items[activeDasIndex] ?? das.items[0]
+  const activeDasMedia = dasMedia[activeDasIndex] ?? dasMedia[0]
 
   useEffect(() => {
     if (!hash) return
@@ -51,7 +56,7 @@ export default function Solutions() {
 
         <div className="robot-stage">
           <figure className="robot-visual">
-            <img src={robotAmrImage} alt={robot.imageAlt} />
+            <img src={robotAmrImage} alt={robot.imageAlt} loading="lazy" decoding="async" />
           </figure>
           <ol className="robot-loop">
             {robot.loop.map((step) => (
@@ -69,8 +74,39 @@ export default function Solutions() {
         <div className="robot-grid">
           {robot.items.map((item, index) => (
             <article className="robot-card" key={item.title}>
-              <figure className={index === 0 ? 'robot-card-image' : 'robot-card-image is-ui'}>
-                <img src={robotImages[index]} alt={item.imageAlt} />
+              <figure
+                className={
+                  index === 0 ? 'robot-card-image' : 'robot-card-image is-ui is-zoomable'
+                }
+                onClick={
+                  index === 0
+                    ? undefined
+                    : () =>
+                        setLightbox({
+                          src: robotImages[index],
+                          alt: item.imageAlt,
+                          caption: item.title,
+                        })
+                }
+                role={index === 0 ? undefined : 'button'}
+                tabIndex={index === 0 ? undefined : 0}
+                onKeyDown={
+                  index === 0
+                    ? undefined
+                    : (event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault()
+                          setLightbox({
+                            src: robotImages[index],
+                            alt: item.imageAlt,
+                            caption: item.title,
+                          })
+                        }
+                      }
+                }
+                title={index === 0 ? undefined : t.lightbox.zoomHint}
+              >
+                <img src={robotImages[index]} alt={item.imageAlt} loading="lazy" decoding="async" />
               </figure>
               <div className="robot-card-body">
                 <h3>{item.title}</h3>
@@ -112,33 +148,103 @@ export default function Solutions() {
           ))}
         </div>
 
-        <div className="das-modules">
-          {das.items.map((item, index) => (
-            <article className="das-module" key={item.code}>
-              <div className="das-module-copy">
-                <div className="das-module-head">
-                  <span className="das-badge mono">{item.code}</span>
-                  <h3>{item.subtitle}</h3>
-                </div>
-                <p className="das-module-summary">{item.summary}</p>
-                <ul className="robot-points">
-                  {item.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
+        <div className="das-stage">
+          <div className="das-tabs" role="tablist" aria-label={das.kicker}>
+            {das.items.map((item, index) => (
+              <button
+                key={item.code}
+                type="button"
+                role="tab"
+                id={`das-tab-${item.code.toLowerCase()}`}
+                aria-selected={activeDasIndex === index}
+                aria-controls="das-tabpanel"
+                className={activeDasIndex === index ? 'das-tab is-active' : 'das-tab'}
+                onClick={() => setActiveDasIndex(index)}
+              >
+                <span className="das-tab-code mono">{item.code}</span>
+                <strong>{item.subtitle}</strong>
+              </button>
+            ))}
+          </div>
+
+          <article
+            className="das-module"
+            id="das-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`das-tab-${activeDas.code.toLowerCase()}`}
+          >
+            <div className="das-module-copy">
+              <div className="das-module-head">
+                <span className="das-badge mono">{activeDas.code}</span>
+                <h3>{activeDas.subtitle}</h3>
               </div>
-              <div className="das-module-media">
-                <figure className="das-ui-frame">
-                  <figcaption className="mono">{das.uiLabel}</figcaption>
-                  <img src={dasMedia[index].ui} alt={item.uiAlt} />
-                </figure>
-                <figure className="das-terminal-frame">
-                  <figcaption className="mono">{das.terminalLabel}</figcaption>
-                  <img src={dasMedia[index].terminal} alt={item.terminalAlt} />
-                </figure>
-              </div>
-            </article>
-          ))}
+              <p className="das-module-summary">{activeDas.summary}</p>
+              <ul className="robot-points">
+                {activeDas.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="das-module-media">
+              <figure
+                className="das-ui-frame is-zoomable"
+                role="button"
+                tabIndex={0}
+                title={t.lightbox.zoomHint}
+                onClick={() =>
+                  setLightbox({
+                    src: activeDasMedia.ui,
+                    alt: activeDas.uiAlt,
+                    caption: `${activeDas.code} ${activeDas.subtitle} — ${das.uiLabel}`,
+                  })
+                }
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    setLightbox({
+                      src: activeDasMedia.ui,
+                      alt: activeDas.uiAlt,
+                      caption: `${activeDas.code} ${activeDas.subtitle} — ${das.uiLabel}`,
+                    })
+                  }
+                }}
+              >
+                <figcaption className="mono">{das.uiLabel}</figcaption>
+                <img src={activeDasMedia.ui} alt={activeDas.uiAlt} loading="lazy" decoding="async" />
+              </figure>
+              <figure
+                className="das-terminal-frame is-zoomable"
+                role="button"
+                tabIndex={0}
+                title={t.lightbox.zoomHint}
+                onClick={() =>
+                  setLightbox({
+                    src: activeDasMedia.terminal,
+                    alt: activeDas.terminalAlt,
+                    caption: `${activeDas.code} ${activeDas.subtitle} — ${das.terminalLabel}`,
+                  })
+                }
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    setLightbox({
+                      src: activeDasMedia.terminal,
+                      alt: activeDas.terminalAlt,
+                      caption: `${activeDas.code} ${activeDas.subtitle} — ${das.terminalLabel}`,
+                    })
+                  }
+                }}
+              >
+                <figcaption className="mono">{das.terminalLabel}</figcaption>
+                <img
+                  src={activeDasMedia.terminal}
+                  alt={activeDas.terminalAlt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+          </article>
         </div>
 
         <div className="das-supply">
@@ -193,7 +299,7 @@ export default function Solutions() {
             {t.solutions.items.map((item, index) => (
               <Link className="industry" to="/contact" key={item.number}>
                 <figure className="industry-image">
-                  <img src={solutionImages[index]} alt={item.imageAlt} />
+                  <img src={solutionImages[index]} alt={item.imageAlt} loading="lazy" decoding="async" />
                 </figure>
                 <span className="industry-number">{item.number}</span>
                 <div>
@@ -205,7 +311,7 @@ export default function Solutions() {
             ))}
           </div>
           <figure className="stat">
-            <img src={scaleImage} alt={t.solutions.statAlt} />
+            <img src={scaleImage} alt={t.solutions.statAlt} loading="lazy" decoding="async" />
             <div className="stat-copy">
               <strong>10,000+</strong>
               <span>{t.solutions.stat}</span>
@@ -214,6 +320,7 @@ export default function Solutions() {
         </div>
       </div>
     </section>
+    <ImageLightbox image={lightbox} onClose={() => setLightbox(null)} />
     </>
   )
 }

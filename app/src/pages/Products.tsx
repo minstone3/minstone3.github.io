@@ -1,25 +1,25 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import ImageLightbox, { type LightboxImage } from '../components/ImageLightbox'
 import anchorImage from '../assets/product-anchor.jpg'
 import tagImage from '../assets/product-tag.jpg'
-import dashboardImage from '../assets/product-dashboard.jpg'
+import dashboardImage from '../assets/product-dashboard.webp'
 import cartStandardImage from '../assets/robot-cart-standard.jpeg'
 import cartDisplayImage from '../assets/robot-cart-display.jpg'
-import robotImsImage from '../assets/robot-ims.png'
-import robotKioskImage from '../assets/robot-kiosk.png'
-import dasUiImage from '../assets/das-ui.png'
-import dpsUiImage from '../assets/dps-ui.png'
-import returnUiImage from '../assets/return-ui.png'
+import robotImsImage from '../assets/robot-ims.webp'
+import robotKioskImage from '../assets/robot-kiosk.webp'
+import dasUiImage from '../assets/das-ui.webp'
 import { useLanguage } from '../i18n/LanguageContext'
 
 const productImages = [anchorImage, tagImage, dashboardImage]
 const cartImages = [cartStandardImage, cartDisplayImage]
 const robotSoftwareImages = [robotImsImage, robotKioskImage]
-const dasSoftwareImages = [dasUiImage, dpsUiImage, returnUiImage]
+const dasSoftwareImages = [dasUiImage]
 
 export default function Products() {
   const { t } = useLanguage()
   const { hash } = useLocation()
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null)
   const software = t.products.software
 
   useEffect(() => {
@@ -54,14 +54,14 @@ export default function Products() {
                   <div className="product-shots">
                     {product.views.map((view, viewIndex) => (
                       <figure className="product-shot" key={view.label}>
-                        <img src={cartImages[viewIndex]} alt={view.imageAlt} />
+                        <img src={cartImages[viewIndex]} alt={view.imageAlt} loading="lazy" decoding="async" />
                         <figcaption>{view.label}</figcaption>
                       </figure>
                     ))}
                   </div>
                 ) : (
                   <figure className="product-card-image">
-                    <img src={productImages[index]} alt={product.imageAlt} />
+                    <img src={productImages[index]} alt={product.imageAlt} loading="lazy" decoding="async" />
                   </figure>
                 )}
                 <div className="product-card-body">
@@ -131,8 +131,30 @@ export default function Products() {
                     <h4>{item.title}</h4>
                     <p>{item.description}</p>
                   </div>
-                  <figure className="soft-detail-image is-ui">
-                    <img src={robotSoftwareImages[index]} alt={item.imageAlt} />
+                  <figure
+                    className="soft-detail-image is-ui is-zoomable"
+                    role="button"
+                    tabIndex={0}
+                    title={t.lightbox.zoomHint}
+                    onClick={() =>
+                      setLightbox({
+                        src: robotSoftwareImages[index],
+                        alt: item.imageAlt,
+                        caption: item.title,
+                      })
+                    }
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault()
+                        setLightbox({
+                          src: robotSoftwareImages[index],
+                          alt: item.imageAlt,
+                          caption: item.title,
+                        })
+                      }
+                    }}
+                  >
+                    <img src={robotSoftwareImages[index]} alt={item.imageAlt} loading="lazy" decoding="async" />
                   </figure>
                 </article>
               ))}
@@ -151,8 +173,30 @@ export default function Products() {
                     <h4>{item.title}</h4>
                     <p>{item.description}</p>
                   </div>
-                  <figure className="soft-detail-image is-ui">
-                    <img src={dasSoftwareImages[index]} alt={item.imageAlt} />
+                  <figure
+                    className="soft-detail-image is-ui is-zoomable"
+                    role="button"
+                    tabIndex={0}
+                    title={t.lightbox.zoomHint}
+                    onClick={() =>
+                      setLightbox({
+                        src: dasSoftwareImages[index],
+                        alt: item.imageAlt,
+                        caption: item.title,
+                      })
+                    }
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault()
+                        setLightbox({
+                          src: dasSoftwareImages[index],
+                          alt: item.imageAlt,
+                          caption: item.title,
+                        })
+                      }
+                    }}
+                  >
+                    <img src={dasSoftwareImages[index]} alt={item.imageAlt} loading="lazy" decoding="async" />
                   </figure>
                 </article>
               ))}
@@ -160,6 +204,7 @@ export default function Products() {
           </div>
         </div>
       </section>
+      <ImageLightbox image={lightbox} onClose={() => setLightbox(null)} />
     </>
   )
 }

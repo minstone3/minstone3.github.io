@@ -14,6 +14,8 @@ export type Messages = {
     software: string
     technology: string
     solutions: string
+    solutionsMenuAria: string
+    solutionsNav: Array<{ id: string; title: string }>
     news: string
     contact: string
     language: string
@@ -32,6 +34,14 @@ export type Messages = {
     intro: string
     factoryAlt: string
     values: Array<{ number: string; title: string; description: string; imageAlt: string }>
+    vision: {
+      kicker: string
+      title: LinePair
+      intro: string
+      threeAny: Array<{ number: string; word: string; title: string; description: string }>
+      techKicker: string
+      vlnVla: Array<{ badge: string; subtitle: string; description: string }>
+    }
   }
   products: {
     kicker: string
@@ -202,16 +212,27 @@ export type Messages = {
     title: LinePair
     copy: string
     visualAlt: string
+    copyEmail: string
+    copiedEmail: string
+    topicLabel: string
+    topics: Array<{ id: string; label: string; subject: string }>
     related: Array<{ title: string; imageAlt: string }>
   }
-  footer: { tagline: string }
+  footer: {
+    tagline: string
+    copyright: string
+  }
+  lightbox: {
+    zoomHint: string
+    close: string
+  }
 }
 
 export const messages: Record<Language, Messages> = {
   ko: {
     meta: {
-      title: '오아식스 | AI 공간 지능 & 실시간 위치 플랫폼',
-      description: 'AI 공간 지능과 cm급 실시간 위치 추적 플랫폼, (주)오아식스',
+      title: '오아식스 | AI 공간 지능 · RTLS · ROBOT · DAS 통합 플랫폼',
+      description: '실시간으로 위치를 찾고(RTLS), 로봇이 픽업하고(AMR), AX 기반으로 분류하는(DAS·DPS·RETURN) Total Solution — (주)오아식스',
     },
     nav: {
       homeAria: 'OAXIS 홈',
@@ -223,17 +244,23 @@ export const messages: Record<Language, Messages> = {
       software: 'Software',
       technology: '기술',
       solutions: '솔루션',
+      solutionsMenuAria: '솔루션 목록',
+      solutionsNav: [
+        { id: 'robot', title: '로봇 솔루션 (AMR)' },
+        { id: 'das', title: 'DAS 솔루션 (DAS·DPS·RETURN)' },
+        { id: 'industries', title: '적용 산업' },
+      ],
       news: '소식',
       contact: '파트너십 문의',
       language: '언어 선택',
     },
     home: {
-      kicker: 'AI Spatial Intelligence · RTLS Platform',
+      kicker: 'AI Spatial Intelligence · RTLS · ROBOT · DAS',
       title: ['공간을 읽고,', '운영을 바꿉니다.'],
-      copy: '사람·자산·재고의 흐름을 읽고, 위치에서 미션까지 이어지는 운영을 만듭니다.',
-      proofs: ['사람 · 자산 · 재고', 'UWB 식별 · 레이더 추적', '위치에서 미션까지'],
+      copy: '실시간으로 위치를 찾고(RTLS), 로봇이 픽업하고(AMR), DAS·DPS·RETURN으로 분류하는 Total Solution을 제공합니다.',
+      proofs: ['RTLS 정밀 측위', 'AMR 자율 픽업·운반', 'DAS·DPS·RETURN 통합 분류'],
       cta: '플랫폼 살펴보기',
-      note: 'OAXIS / 공간 지능 플랫폼',
+      note: 'OAXIS / RTLS · ROBOTICS · DAS TOTAL SOLUTION',
       visualAlt: '공간이 민트색 동선으로 읽히며 사람과 자산의 흐름이 가시화된 현장'
     },
     company: {
@@ -260,6 +287,50 @@ export const messages: Record<Language, Messages> = {
           imageAlt: 'AI가 도출한 최적 동선을 따라 이동하는 물류 로봇',
         },
       ],
+      vision: {
+        kicker: 'TRIPLE ANY · VLN · VLA VISION',
+        title: ['Triple Any 자율 이동·작업으로', '공간 지능을 확장합니다.'],
+        intro:
+          '장소와 작업 의도를 함께 해석해 지정 장소나 이동 카트가 가리키는 위치로 자율 이동하고, 현장 조건에 맞는 Action까지 수행하는 차세대 운용 비전을 추진합니다.',
+        threeAny: [
+          {
+            number: '01',
+            word: 'Anywhere',
+            title: '지정 장소와 임의 장소',
+            description: '등록된 목적지뿐 아니라 이동 카트가 지시한 임의의 위치로도 자율 이동합니다.',
+          },
+          {
+            number: '02',
+            word: 'Anything',
+            title: '요청 작업을 Action으로 실행',
+            description: '지원 가능한 작업 범위 내에서 수거·이송·하역 등 현장 작업을 자율 수행합니다.',
+          },
+          {
+            number: '03',
+            word: 'Anytime',
+            title: '필요한 시점에 작업 시작',
+            description: '호출 또는 예약 시점에 설비 상태와 안전 조건을 확인한 뒤 작업을 시작합니다.',
+          },
+        ],
+        techKicker: 'GENERATIVE AI EXECUTION · VLN · VLA · HYBRID CONTROL',
+        vlnVla: [
+          {
+            badge: 'VLN',
+            subtitle: 'Vision → Language → Navigation',
+            description: '자연어 명령과 3D 시맨틱 맵으로 목적지를 탐색합니다.',
+          },
+          {
+            badge: 'VLA',
+            subtitle: 'Vision → Language → Action',
+            description: '현장 환경과 지시를 해석해 이동·하역·알림을 실행합니다.',
+          },
+          {
+            badge: 'SERVER · EDGE',
+            subtitle: '서버 이해·계획 / 엣지 인지·제어',
+            description: '서버가 계획을 세우고, 로봇 엣지가 실시간 주행·안전을 제어합니다.',
+          },
+        ],
+      },
     },
     products: {
       kicker: 'HARDWARE SPECS',
@@ -321,9 +392,8 @@ export const messages: Record<Language, Messages> = {
                 { name: 'SPATIAL GATEWAY', note: '현장 신호 수집' },
                 { name: 'SPATIAL TAG', note: '위치 신호 송신' },
                 { name: 'SPATIAL ANCHOR', note: '위치 기준점' },
-                { name: 'AMR · AGV', note: '미션 수신 · 실행' },
-                { name: 'DAS TERMINAL · KIOSK', note: '슬롯 표시 · 바코드 · LED' },
-                { name: 'FIELD DEVICES', note: '로봇 · Signage' },
+                { name: 'SPATIAL CART (AMR)', note: '미션 실행 · AMR Kiosk' },
+                { name: 'DAS · DASHBOARD · SIGNAGE', note: '슬롯 표시 · 바코드 · LED · Contents' },
               ],
             },
           ],
@@ -350,27 +420,15 @@ export const messages: Record<Language, Messages> = {
         },
         das: {
           kicker: 'DAS SOFTWARE',
-          title: '분배·피킹·반품을 관제 UI와 현장 단말로 연결합니다.',
+          title: '분배·피킹·반품을 하나의 통합 소프트웨어로 운영합니다.',
           intro:
-            'DAS Server 관제 UI가 작업 지시와 진행률을 관리하고, 현장 슬롯 단말이 색상·수량·상품 이미지를 즉시 안내해 오피킹률을 95% 이상 줄입니다.',
+            '단일 DAS Server 관제 UI에서 작업 모드만 전환해 DAS(분배)·DPS(피킹)·RETURN(반품)을 통합 관리하고, 현장 슬롯 단말과 AMR 키오스크를 실시간 동기화합니다.',
           items: [
             {
-              title: 'DAS (분배 지원)',
+              title: 'DAS Server (DAS · DPS · RETURN 통합)',
               description:
-                'B2B 매장·목적지별 출고 분배 작업을 지시하고 진행 상태를 실시간으로 관리합니다. 현장 슬롯 단말에 분배 수량과 완료 색상을 표시해 오분류를 방지합니다.',
-              imageAlt: 'B2B 매장 출고 작업과 셀 분배 상태를 관리하는 DAS 관제 UI 화면',
-            },
-            {
-              title: 'DPS (피킹 지원)',
-              description:
-                'B2C 배치 오더와 피킹 진행률을 한 화면에서 모니터링합니다. 피킹 위치(슬롯)별 품명과 수량을 표시하고 완료 처리 즉시 다음 피킹으로 이어집니다.',
-              imageAlt: 'B2C 출고 피킹 작업과 배치별 진행률을 관리하는 DPS 관제 UI 화면',
-            },
-            {
-              title: 'RETURN (반품 처리)',
-              description:
-                '반품 검수 수량과 셀별 반품 이력을 관제 UI에서 통합 관리합니다. 슬롯 단말에 반품 상품 이미지와 수량을 표시해 재입고·재분류 위치를 정확히 안내합니다.',
-              imageAlt: '반품 검수 수량과 셀별 반품 상품을 관리하는 RETURN 관제 UI 화면',
+                'B2B 매장 출고 분배(DAS), B2C 배치 피킹(DPS), 반품 검수·재분류(RETURN)를 별도 시스템 없이 하나의 관제 UI와 현장 슬롯 단말로 운영합니다. LED 색상·바코드 검수와 실시간 진행률 관리로 오피킹률을 95% 이상 줄입니다.',
+              imageAlt: 'DAS · DPS · RETURN 작업을 통합 관리하는 DAS Server 관제 UI 화면',
             },
           ],
         },
@@ -457,7 +515,7 @@ export const messages: Record<Language, Messages> = {
           {
             title: 'UWB 식별 측위',
             description:
-              'Spatial Tag를 부착한 사람·자산·재고를 ID와 함께 읽고, ToA/TDoA로 cm급 실시간 좌표를 냅니다. 작업 지시, 이력, 권한, 자산 관리처럼 “누구·무엇”이 필요한 대상에 씁니다.',
+              'Spatial Tag를 부착한 사람·자산·재고를 ID와 함께 읽고, DL TDoA로 cm급 실시간 좌표를 냅니다. 작업 지시, 이력, 권한, 자산 관리처럼 “누구·무엇”이 필요한 대상에 씁니다.',
             example: '예: 물류 피킹 작업자·셀 재고, 제조 재공품·공정 대차, 매장 고가 상품·병원 의료기기를 이름과 좌표로 표시합니다.',
           },
           {
@@ -542,7 +600,7 @@ export const messages: Record<Language, Messages> = {
           },
           {
             title: 'ROBOT(AMR) × DAS 결합 시너지',
-            description: 'AMR 자율 픽업·운반과 키오스크·DAS 단말을 연동해 탐색→이송→분류까지 끊김 없는 자동화 흐름을 완성합니다.',
+            description: 'AMR 자율 픽업·운반과 AMR 키오스크·DAS 단말을 연동해 탐색→이송→분류까지 끊김 없는 자동화 흐름을 완성합니다.',
           },
         ],
       },
@@ -566,7 +624,7 @@ export const messages: Record<Language, Messages> = {
           {
             title: '현장 표시 · 실행 연결',
             description:
-              '대부분의 RTLS는 위치를 관제 화면에만 보여줍니다. E-paper Spatial Tag, Spatial Dashboard, DAS 단말이 현장에서 직접 작업 지시·분류 수량·점등 제어를 수행해 위치 데이터가 곧바로 실행으로 이어집니다.',
+              '대부분의 RTLS는 위치를 관제 화면에만 보여줍니다. Spatial Tag, Spatial Dashboard, DAS 단말이 현장에서 직접 작업 지시·분류 수량·점등 제어를 수행해 위치 데이터가 곧바로 실행으로 이어집니다.',
             imageAlt: '선반의 E-paper 태그와 Spatial Dashboard로 작업 지시를 확인하는 현장',
           },
         ],
@@ -709,7 +767,7 @@ export const messages: Record<Language, Messages> = {
               kind: '결합 공급',
               items: [
                 { pattern: 'RTLS + ROBOT', scope: '보정 좌표를 AMR 목적지·픽업에 연동' },
-                { pattern: 'ROBOT + DAS', scope: 'AMR 픽업·운반에 분배·피킹 키오스크 연동' },
+                { pattern: 'ROBOT + DAS', scope: 'AMR 픽업·운반에 AMR 키오스크·분배·피킹 연동' },
                 { pattern: 'RTLS + DAS', scope: '위치 탐색·Tag 표시와 분배·피킹 연계' },
               ],
             },
@@ -777,6 +835,15 @@ export const messages: Record<Language, Messages> = {
       title: ['현장의 다음 장면을', '함께 만들어 보세요.'],
       copy: '스마트 물류·제조·유통 현장의 RTLS·AMR·DAS 현장 실증, WMS/MES/ERP 연동, 개별·결합 공급 및 공동 사업까지 논의할 수 있습니다.',
       visualAlt: '밝은 회의실에서 WMS·MES·위치 지도를 함께 보며 시스템 연동을 논의하는 장면',
+      copyEmail: '이메일 주소 복사',
+      copiedEmail: '복사됨: contact@oaxis.co.kr',
+      topicLabel: '문의 유형 선택',
+      topics: [
+        { id: 'poc', label: '현장 PoC 문의', subject: '[OAXIS] 현장 PoC(RTLS·AMR·DAS) 문의' },
+        { id: 'das', label: 'DAS·DPS·RETURN 도입', subject: '[OAXIS] DAS·DPS·RETURN 솔루션 도입 문의' },
+        { id: 'si', label: 'WMS/MES 시스템 연동', subject: '[OAXIS] WMS/MES/ERP 시스템 연동 문의' },
+        { id: 'partner', label: '파트너십·공동 사업', subject: '[OAXIS] 파트너십 및 공동 사업 문의' },
+      ],
       related: [
         {
           title: '현장 PoC',
@@ -792,12 +859,19 @@ export const messages: Record<Language, Messages> = {
         },
       ],
     },
-    footer: { tagline: 'AI 공간 지능 & 실시간 위치 플랫폼' },
+    footer: {
+      tagline: 'AI 공간 지능 · RTLS · ROBOT · DAS 통합 플랫폼',
+      copyright: '© OAXIS Co., Ltd. All rights reserved.',
+    },
+    lightbox: {
+      zoomHint: '클릭하여 확대',
+      close: '닫기',
+    },
   },
   en: {
     meta: {
-      title: 'OAXIS | AI Spatial Intelligence & Real-Time Location Platform',
-      description: 'AI spatial intelligence and centimeter-level real-time location platform by OAXIS',
+      title: 'OAXIS | AI Spatial Intelligence · RTLS · ROBOT · DAS Platform',
+      description: 'Total Solution that locates in real time (RTLS), picks up with robots (AMR), and sorts with DAS·DPS·RETURN — OAXIS Co., Ltd.',
     },
     nav: {
       homeAria: 'OAXIS home',
@@ -809,17 +883,23 @@ export const messages: Record<Language, Messages> = {
       software: 'Software',
       technology: 'Technology',
       solutions: 'Solutions',
+      solutionsMenuAria: 'Solution list',
+      solutionsNav: [
+        { id: 'robot', title: 'Robot Solution (AMR)' },
+        { id: 'das', title: 'DAS Solution (DAS·DPS·RETURN)' },
+        { id: 'industries', title: 'Industries' },
+      ],
       news: 'News',
       contact: 'Partnership inquiry',
       language: 'Language',
     },
     home: {
-      kicker: 'AI Spatial Intelligence · RTLS Platform',
+      kicker: 'AI Spatial Intelligence · RTLS · ROBOT · DAS',
       title: ['Read the space,', 'reshape operations.'],
-      copy: 'We read the flow of people, assets, and inventory, and build operations that run from location through to the mission.',
-      proofs: ['People · Assets · Inventory', 'UWB identity · radar track', 'Location to mission'],
+      copy: 'A Total Solution that locates in real time (RTLS), picks up with autonomous robots (AMR), and sorts via DAS, DPS, and RETURN.',
+      proofs: ['RTLS Precision', 'AMR Pickup & Carry', 'DAS · DPS · RETURN Sorting'],
       cta: 'Explore the platform',
-      note: 'OAXIS / SPATIAL INTELLIGENCE PLATFORM',
+      note: 'OAXIS / RTLS · ROBOTICS · DAS TOTAL SOLUTION',
       visualAlt: 'A site where mint path lines make the space readable and the flow of people and assets visible'
     },
     company: {
@@ -846,6 +926,50 @@ export const messages: Record<Language, Messages> = {
           imageAlt: 'Logistics robots following AI-optimized routes',
         },
       ],
+      vision: {
+        kicker: 'TRIPLE ANY · VLN · VLA VISION',
+        title: ['Expanding spatial intelligence', 'with Triple Any autonomy.'],
+        intro:
+          'We are advancing next-generation autonomous operations that interpret both space and task intent — navigating to fixed or dynamic cart-pointed locations and executing context-aware actions.',
+        threeAny: [
+          {
+            number: '01',
+            word: 'Anywhere',
+            title: 'Fixed & arbitrary locations',
+            description: 'Navigates autonomously to registered destinations or dynamic locations pointed out by mobile carts.',
+          },
+          {
+            number: '02',
+            word: 'Anything',
+            title: 'Turn requests into actions',
+            description: 'Executes collection, transfer, and unloading tasks within supported operational scopes.',
+          },
+          {
+            number: '03',
+            word: 'Anytime',
+            title: 'On-demand execution',
+            description: 'Starts jobs on call or schedule after verifying live status and safety conditions.',
+          },
+        ],
+        techKicker: 'GENERATIVE AI EXECUTION · VLN · VLA · HYBRID CONTROL',
+        vlnVla: [
+          {
+            badge: 'VLN',
+            subtitle: 'Vision → Language → Navigation',
+            description: 'Turns natural-language commands into 3D target coordinates.',
+          },
+          {
+            badge: 'VLA',
+            subtitle: 'Vision → Language → Action',
+            description: 'Translates scene context into motion, unloading, and alert actions.',
+          },
+          {
+            badge: 'SERVER · EDGE',
+            subtitle: 'Server planning / Edge control',
+            description: 'Server handles AI planning; robot edge runs real-time control and safety.',
+          },
+        ],
+      },
     },
     products: {
       kicker: 'HARDWARE SPECS',
@@ -907,9 +1031,8 @@ export const messages: Record<Language, Messages> = {
                 { name: 'SPATIAL GATEWAY', note: 'Field signal collection' },
                 { name: 'SPATIAL TAG', note: 'Location signal' },
                 { name: 'SPATIAL ANCHOR', note: 'Location reference' },
-                { name: 'AMR · AGV', note: 'Receive and run missions' },
-                { name: 'DAS TERMINAL · KIOSK', note: 'Slot display · barcode · LED' },
-                { name: 'FIELD DEVICES', note: 'Robots · signage' },
+                { name: 'SPATIAL CART (AMR)', note: 'Mission execution · AMR Kiosk' },
+                { name: 'DAS · DASHBOARD · SIGNAGE', note: 'Slot · Barcode · LED · Contents' },
               ],
             },
           ],
@@ -936,27 +1059,15 @@ export const messages: Record<Language, Messages> = {
         },
         das: {
           kicker: 'DAS SOFTWARE',
-          title: 'Distribution, picking, and returns through one control UI and floor terminal.',
+          title: 'Run distribution, picking, and returns on one unified software platform.',
           intro:
-            'The DAS Server control UI directs jobs and tracks progress while floor slot terminals display colors, quantities, and item images to cut mis-picks by 95% or more.',
+            'Switch modes inside a single DAS Server control UI to manage DAS (distribution), DPS (picking), and RETURN operations while syncing floor slot terminals and AMR kiosks in real time.',
           items: [
             {
-              title: 'DAS (Distribution Assist)',
+              title: 'DAS Server (Unified DAS · DPS · RETURN)',
               description:
-                'Directs B2B store outbound distribution and tracks cell progress in real time. Floor slot terminals show per-destination quantities and completion colors to prevent mis-sorts.',
-              imageAlt: 'DAS control UI managing B2B store outbound orders and cell distribution status',
-            },
-            {
-              title: 'DPS (Digital Picking)',
-              description:
-                'Monitors B2C batch orders and picking completion rates on one screen. Displays item names and quantities per slot and advances immediately upon confirmation.',
-              imageAlt: 'DPS control UI managing B2C outbound picking batches and progress rates',
-            },
-            {
-              title: 'RETURN (Return Processing)',
-              description:
-                'Manages return inspection counts and per-cell history in the control UI. Displays returned item images and quantities on each slot to guide restocking and re-sorting.',
-              imageAlt: 'RETURN control UI managing return inspection counts and per-cell returned items',
+                'Manage B2B store distribution (DAS), B2C batch picking (DPS), and return inspection/re-sorting (RETURN) through one control UI and floor terminal stack — cutting mis-picks by 95% or more with LED and barcode verification.',
+              imageAlt: 'DAS Server control UI managing DAS, DPS, and RETURN operations on one platform',
             },
           ],
         },
@@ -1043,7 +1154,7 @@ export const messages: Record<Language, Messages> = {
           {
             title: 'UWB identified positioning',
             description:
-              'People, assets, and inventory with Spatial Tags are read with an ID and located in real time at centimeter level via ToA/TDoA. Use this when work orders, history, permissions, or asset control need a who and a what.',
+              'People, assets, and inventory with Spatial Tags are read with an ID and located in real time at centimeter level via TDoA. Use this when work orders, history, permissions, or asset control need a who and a what.',
             example: 'Example: picking operators and cell stock, manufacturing WIP and process carts, and high-value retail goods or hospital devices appear with a name and coordinates.',
           },
           {
@@ -1128,7 +1239,7 @@ export const messages: Record<Language, Messages> = {
           },
           {
             title: 'ROBOT (AMR) × DAS synergy',
-            description: 'Connects AMR autonomous pickup and transport with kiosks and DAS terminals for a seamless search-to-sort automation flow.',
+            description: 'Connects AMR autonomous pickup and transport with AMR kiosks and DAS terminals for a seamless search-to-sort automation flow.',
           },
         ],
       },
@@ -1152,7 +1263,7 @@ export const messages: Record<Language, Messages> = {
           {
             title: 'On-site display · execution link',
             description:
-              'Most RTLS only show location on a monitoring screen. E-paper Spatial Tags, Spatial Dashboards, and DAS terminals display work orders, sorting counts, and LED cues directly on the floor.',
+              'Most RTLS only show location on a monitoring screen. Spatial Tags, Spatial Dashboards, and DAS terminals display work orders, sorting counts, and LED cues directly on the floor.',
             imageAlt: 'A site where shelf e-paper tags and a Spatial Dashboard confirm work instructions',
           },
         ],
@@ -1295,7 +1406,7 @@ export const messages: Record<Language, Messages> = {
               kind: 'Combined',
               items: [
                 { pattern: 'RTLS + ROBOT', scope: 'Feeds corrected coordinates into AMR destinations and pickups' },
-                { pattern: 'ROBOT + DAS', scope: 'Links AMR pickup and transport with sorting/picking kiosks' },
+                { pattern: 'ROBOT + DAS', scope: 'Links AMR pickup and transport with AMR kiosks and sorting/picking' },
                 { pattern: 'RTLS + DAS', scope: 'Connects location search and Tag display with sorting/picking' },
               ],
             },
@@ -1363,6 +1474,15 @@ export const messages: Record<Language, Messages> = {
       title: ['Let’s build the next scene', 'on site together.'],
       copy: 'We can discuss RTLS, AMR, and DAS field PoCs for logistics, manufacturing, and retail, WMS/MES/ERP integration, and standalone or combined deployments.',
       visualAlt: 'A bright meeting room where teams review WMS, MES, and a live location map',
+      copyEmail: 'Copy email address',
+      copiedEmail: 'Copied: contact@oaxis.co.kr',
+      topicLabel: 'Select inquiry topic',
+      topics: [
+        { id: 'poc', label: 'Field PoC', subject: '[OAXIS] Field PoC Inquiry (RTLS · AMR · DAS)' },
+        { id: 'das', label: 'DAS · DPS · RETURN', subject: '[OAXIS] DAS · DPS · RETURN Solution Inquiry' },
+        { id: 'si', label: 'WMS/MES Integration', subject: '[OAXIS] WMS/MES/ERP System Integration Inquiry' },
+        { id: 'partner', label: 'Partnership', subject: '[OAXIS] Partnership & Joint Business Inquiry' },
+      ],
       related: [
         {
           title: 'Field PoC',
@@ -1378,6 +1498,13 @@ export const messages: Record<Language, Messages> = {
         },
       ],
     },
-    footer: { tagline: 'AI SPATIAL INTELLIGENCE & REAL-TIME LOCATION PLATFORM' },
+    footer: {
+      tagline: 'AI SPATIAL INTELLIGENCE · RTLS · ROBOT · DAS PLATFORM',
+      copyright: '© OAXIS Co., Ltd. All rights reserved.',
+    },
+    lightbox: {
+      zoomHint: 'Click to enlarge',
+      close: 'Close',
+    },
   },
 }
