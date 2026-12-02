@@ -1,13 +1,20 @@
+import { useState } from 'react'
 import factoryImage from '../assets/company-factory.webp'
 import precisionImage from '../assets/value-precision.webp'
 import efficiencyImage from '../assets/value-efficiency.webp'
 import autonomyImage from '../assets/value-autonomy.webp'
+import tripleAnyImage from '../assets/vision-triple-any.webp'
+import vlnVlaImage from '../assets/vision-vln-vla.webp'
+import aiVoiceImage from '../assets/vision-ai-voice.webp'
+import ImageLightbox, { type LightboxImage } from '../components/ImageLightbox'
 import { useLanguage } from '../i18n/LanguageContext'
 
 const valueImages = [precisionImage, efficiencyImage, autonomyImage]
+const visionTechImages = [vlnVlaImage, aiVoiceImage]
 
 export default function Company() {
   const { t } = useLanguage()
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null)
   const vision = t.company.vision
 
   return (
@@ -16,7 +23,6 @@ export default function Company() {
         <div className="wrap">
           <div className="company-intro">
             <div>
-              {/* <p className="section-label mono">01 / Company</p> */}
               <h2 id="company-title">
                 {t.company.title[0]}
                 <br />
@@ -59,29 +65,71 @@ export default function Company() {
             <p className="section-intro">{vision.intro}</p>
           </div>
 
-          <div className="vision-grid">
-            {vision.threeAny.map((item) => (
-              <article className="vision-card" key={item.word}>
-                <div className="vision-card-top">
-                  <span className="vision-num mono">{item.number}</span>
-                  <strong className="vision-word">{item.word}</strong>
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            ))}
+          <div className="vision-stage">
+            <figure className="vision-stage-visual">
+              <img
+                src={tripleAnyImage}
+                alt={vision.stageImageAlt}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <div className="vision-stack">
+              {vision.threeAny.map((item) => (
+                <article className="vision-card" key={item.word}>
+                  <div className="vision-card-top">
+                    <span className="vision-num mono">{item.number}</span>
+                    <strong className="vision-word">{item.word}</strong>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
 
           <div className="vision-tech-panel">
             <p className="vision-tech-kicker mono">{vision.techKicker}</p>
+            <div className="vision-tech-visuals">
+              {vision.techVisuals.map((visual, index) => (
+                <figure
+                  className="vision-tech-figure is-zoomable"
+                  key={visual.label}
+                  role="button"
+                  tabIndex={0}
+                  title={t.lightbox.zoomHint}
+                  onClick={() =>
+                    setLightbox({
+                      src: visionTechImages[index],
+                      alt: visual.imageAlt,
+                      caption: visual.label,
+                    })
+                  }
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      setLightbox({
+                        src: visionTechImages[index],
+                        alt: visual.imageAlt,
+                        caption: visual.label,
+                      })
+                    }
+                  }}
+                >
+                  <figcaption className="mono">{visual.label}</figcaption>
+                  <img
+                    src={visionTechImages[index]}
+                    alt={visual.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              ))}
+            </div>
             <div className="vision-tech-grid">
               {vision.vlnVla.map((item, index) => (
                 <article
-                  className={
-                    index === 1
-                      ? 'vision-tech-card is-accent'
-                      : 'vision-tech-card'
-                  }
+                  className={index === 1 ? 'vision-tech-card is-accent' : 'vision-tech-card'}
                   key={item.badge}
                 >
                   <div className="vision-tech-head">
@@ -95,6 +143,7 @@ export default function Company() {
           </div>
         </div>
       </section>
+      <ImageLightbox image={lightbox} onClose={() => setLightbox(null)} />
     </>
   )
 }

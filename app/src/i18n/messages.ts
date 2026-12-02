@@ -46,8 +46,10 @@ export type Messages = {
       kicker: string
       title: LinePair
       intro: string
+      stageImageAlt: string
       threeAny: Array<{ number: string; word: string; title: string; description: string }>
       techKicker: string
+      techVisuals: Array<{ label: string; imageAlt: string }>
       vlnVla: Array<{ badge: string; subtitle: string; description: string }>
     }
   }
@@ -319,6 +321,7 @@ export const messages: Record<Language, Messages> = {
         title: ['Triple Any 자율 이동·작업으로', '공간 지능을 확장합니다.'],
         intro:
           '장소와 작업 의도를 함께 해석해 지정 장소나 이동 카트가 가리키는 위치로 자율 이동하고, 현장 조건에 맞는 Action까지 수행하는 차세대 운용 비전을 추진합니다.',
+        stageImageAlt: '자율주행 모바일 매니퓰레이터가 경로를 따라 이동 카트로 접근해 부품을 수거하는 Triple Any 운용 장면',
         threeAny: [
           {
             number: '01',
@@ -340,6 +343,16 @@ export const messages: Record<Language, Messages> = {
           },
         ],
         techKicker: 'GENERATIVE AI EXECUTION · VLN · VLA · HYBRID CONTROL',
+        techVisuals: [
+          {
+            label: 'VLN · VLA 3D 시맨틱 탐색 및 자율 작업',
+            imageAlt: '다크 네이비 스마트 창고에서 자율주행 매니퓰레이터가 3D 시맨틱 포인트 클라우드와 민트색 경로를 따라 장애물을 우회하고 대상 박스를 조작하는 장면',
+          },
+          {
+            label: '자연어 AI 지시 → 미션 자동 생성',
+            imageAlt: '자연어 음성 명령으로 출발지와 도착지 운송 계획을 자동 생성하는 OAXIS AI 지시 화면',
+          },
+        ],
         vlnVla: [
           {
             badge: 'VLN',
@@ -977,6 +990,7 @@ export const messages: Record<Language, Messages> = {
         title: ['Expanding spatial intelligence', 'with Triple Any autonomy.'],
         intro:
           'We are advancing next-generation autonomous operations that interpret both space and task intent — navigating to fixed or dynamic cart-pointed locations and executing context-aware actions.',
+        stageImageAlt: 'An autonomous mobile manipulator following a dynamic path toward a tagged cart in a smart factory',
         threeAny: [
           {
             number: '01',
@@ -998,6 +1012,16 @@ export const messages: Record<Language, Messages> = {
           },
         ],
         techKicker: 'GENERATIVE AI EXECUTION · VLN · VLA · HYBRID CONTROL',
+        techVisuals: [
+          {
+            label: 'VLN · VLA 3D Semantic Navigation & Action',
+            imageAlt: 'An autonomous mobile manipulator in a dark-navy smart warehouse projecting a mint 3D semantic point-cloud map, navigating around an obstacle, and grasping a highlighted target bin',
+          },
+          {
+            label: 'Natural-Language AI Command → Auto Mission',
+            imageAlt: 'OAXIS AI voice instruction UI turning a natural-language request into an automated AMR transport plan',
+          },
+        ],
         vlnVla: [
           {
             badge: 'VLN',
