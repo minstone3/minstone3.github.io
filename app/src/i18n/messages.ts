@@ -231,8 +231,8 @@ export type Messages = {
 export const messages: Record<Language, Messages> = {
   ko: {
     meta: {
-      title: '오아식스 | AI 공간 지능 · RTLS · ROBOT · DAS 통합 플랫폼',
-      description: '실시간으로 위치를 찾고(RTLS), 로봇이 픽업하고(AMR), AX 기반으로 분류하는(DAS·DPS·RETURN) Total Solution — (주)오아식스',
+      title: '오아식스 | AI 공간 지능 · 공간 인식 · 공간 실행 · 공간 분류',
+      description: '실시간으로 공간을 인식하고, 자율주행로봇을 이용하여 공간을 실행하며, AX 기반으로 공간을 분류하는 Total Solution — (주)오아식스',
     },
     nav: {
       homeAria: 'OAXIS 홈',
@@ -246,8 +246,8 @@ export const messages: Record<Language, Messages> = {
       solutions: '솔루션',
       solutionsMenuAria: '솔루션 목록',
       solutionsNav: [
-        { id: 'robot', title: '로봇 솔루션 (AMR)' },
-        { id: 'das', title: 'DAS 솔루션 (DAS·DPS·RETURN)' },
+        { id: 'robot', title: '공간 실행 (ROBOT)' },
+        { id: 'das', title: '공간 분류 (DAS)' },
         { id: 'industries', title: '적용 산업' },
       ],
       news: '소식',
@@ -255,17 +255,17 @@ export const messages: Record<Language, Messages> = {
       language: '언어 선택',
     },
     home: {
-      kicker: 'AI Spatial Intelligence · RTLS · ROBOT · DAS',
+      kicker: 'AI Spatial Awareness · Execution · Sorting',
       title: ['공간을 읽고,', '운영을 바꿉니다.'],
-      copy: '실시간으로 위치를 찾고(RTLS), 로봇이 픽업하고(AMR), DAS·DPS·RETURN으로 분류하는 Total Solution을 제공합니다.',
-      proofs: ['RTLS 정밀 측위', 'AMR 자율 픽업·운반', 'DAS·DPS·RETURN 통합 분류'],
+      copy: '실시간으로 공간을 인식하고, 자율주행로봇으로 공간을 실행하며, AX 기반으로 공간을 분류하는 Total Solution을 제공합니다.',
+      proofs: ['공간 인식 · RTLS', '공간 실행 · ROBOT', '공간 분류 · DAS'],
       cta: '플랫폼 살펴보기',
-      note: 'OAXIS / RTLS · ROBOTICS · DAS TOTAL SOLUTION',
+      note: 'OAXIS / SPATIAL AWARENESS · EXECUTION · SORTING',
       visualAlt: '공간이 민트색 동선으로 읽히며 사람과 자산의 흐름이 가시화된 현장'
     },
     company: {
       title: ['현장의 모든 흐름을', '하나의 언어로 연결합니다.'],
-      intro: '(주)오아식스는 AI 공간 지능과 실시간 위치 추적을 결합한 공간 플랫폼 전문 기업입니다.',
+      intro: '(주)오아식스는 공간 인식(RTLS)·공간 실행(ROBOT)·공간 분류(DAS)를 하나로 연결하는 AI 공간 지능 플랫폼 전문 기업입니다.',
       factoryAlt: '창고 현장을 바라보며 실시간 위치 지도를 관제하는 오아식스 관제실',
       values: [
         {
@@ -342,12 +342,12 @@ export const messages: Record<Language, Messages> = {
         intro: '시스템 구성이 업무 지시·현장 위치·분류를 잇고, Robot IMS와 DAS 소프트웨어가 차량·피킹·분배·반품 작업을 운영합니다.',
         nav: [
           { id: 'software-system', title: 'System Architecture' },
-          { id: 'software-robot', title: 'Robot IMS' },
-          { id: 'software-das', title: 'DAS Software' },
+          { id: 'software-robot', title: '공간 실행 (Robot IMS)' },
+          { id: 'software-das', title: '공간 분류 (DAS Software)' },
         ],
         system: {
           kicker: 'SYSTEM ARCHITECTURE',
-          title: '공간 지능 · 로봇 · DAS 통합 솔루션',
+          title: '공간 인식 · 실행 · 분류 통합 아키텍처',
           intro: 'REST API · MQTT · SSE로 네 계층을 연결합니다. 업무 지시·미션·분배는 아래로, 위치·상태·분류 실적은 위로 흐릅니다.',
           down: '지시 · 미션 · 분배 ↓',
           up: '↑ 위치 · 상태 · 실적',
@@ -392,14 +392,14 @@ export const messages: Record<Language, Messages> = {
                 { name: 'SPATIAL GATEWAY', note: '현장 신호 수집' },
                 { name: 'SPATIAL TAG', note: '위치 신호 송신' },
                 { name: 'SPATIAL ANCHOR', note: '위치 기준점' },
-                { name: 'SPATIAL CART (AMR)', note: '미션 실행 · AMR Kiosk' },
+                { name: 'SPATIAL CART (AMR)', note: '미션 실행 · AMR 키오스크' },
                 { name: 'DAS · DASHBOARD · SIGNAGE', note: '슬롯 표시 · 바코드 · LED · Contents' },
               ],
             },
           ],
         },
         robot: {
-          kicker: 'ROBOT SOFTWARE',
+          kicker: 'SPATIAL EXECUTION · ROBOT SOFTWARE',
           title: '위치 좌표를 로봇 미션으로 넘깁니다.',
           intro:
             'Robot IMS가 차량·미션·이력을 한 화면에서 운영하고, AMR 키오스크가 현장에서 픽업·추가·빼기를 마무리합니다.',
@@ -419,7 +419,7 @@ export const messages: Record<Language, Messages> = {
           ],
         },
         das: {
-          kicker: 'DAS SOFTWARE',
+          kicker: 'SPATIAL SORTING · DAS SOFTWARE',
           title: '분배·피킹·반품을 하나의 통합 소프트웨어로 운영합니다.',
           intro:
             '단일 DAS Server 관제 UI에서 작업 모드만 전환해 DAS(분배)·DPS(피킹)·RETURN(반품)을 통합 관리하고, 현장 슬롯 단말과 AMR 키오스크를 실시간 동기화합니다.',
@@ -564,7 +564,7 @@ export const messages: Record<Language, Messages> = {
         ],
       },
       das: {
-        kicker: 'DAS EXECUTION ENGINE',
+        kicker: 'SPATIAL SORTING · DAS ENGINE',
         title: '측위·로봇 실행을 현장 분류·검수까지 연결합니다.',
         copy: '실시간 위치와 로봇 이송이 끝나면 현장의 분배·피킹·반품이 이어집니다. 오아식스의 DAS 실행 엔진은 REST API·MQTT·SSE로 WMS·MES·AMR 키오스크와 동기화되어 슬롯 단말 표시, LED·바코드 검수, 예외 차단까지 하나의 기술 스택으로 처리합니다.',
         uiAlt: '분배·피킹·반품 작업을 실시간으로 제어하는 DAS Server 관제 화면',
@@ -637,7 +637,7 @@ export const messages: Record<Language, Messages> = {
         {
           number: '01',
           title: '스마트 물류 & 풀필먼트',
-          description: '고밀도 셀 창고 추적 및 피킹 동선 최적화',
+          description: '고밀도 셀 창고 추적, 피킹 동선 최적화 및 DAS·DPS 분류 연동',
           imageAlt: '고밀도 셀 창고에서 피킹 동선이 표시된 스마트 물류 현장',
         },
         {
@@ -649,18 +649,18 @@ export const messages: Record<Language, Messages> = {
         {
           number: '03',
           title: '스마트 리테일 & 헬스케어',
-          description: '고객 동선과 중요 의료기기의 실시간 관리',
+          description: '고객 동선·의료기기 실시간 관리 및 매장 재고·RETURN 반품 분류',
           imageAlt: '매장 고객 동선과 병원 의료기기를 함께 관제하는 현장',
         },
       ],
       stat: '태그 동시 관제와 실시간 업데이트로 더 빠른 의사결정을 지원합니다.',
       statAlt: '수천 개 태그를 동시에 관제하는 실시간 관제 화면',
       robot: {
-        kicker: 'ROBOT SOLUTION',
-        jump: '로봇 솔루션 보기',
+        kicker: 'SPATIAL EXECUTION · ROBOT',
+        jump: '공간 실행 솔루션 보기',
         title: ['찾기, 이동, 확인을', '하나의 흐름으로.'],
         intro:
-          '실내 위치 솔루션이 대상을 찾고, 로봇 솔루션이 이동·픽업·운반을 실행합니다. 고정 좌표가 아니라 자산의 현재 위치가 AMR의 목적지와 작업 지시가 됩니다.',
+          '공간 인식(RTLS)이 대상을 찾고, 공간 실행(ROBOT)이 이동·픽업·운반을 수행합니다. 고정 좌표가 아니라 자산의 현재 위치가 AMR의 목적지와 작업 지시가 됩니다.',
         imageAlt: 'AMR의 UWB 위치 추적과 이동·고정 자산에 부착된 UWB 태그를 보여주는 물류센터 장면',
         loop: [
           { number: '01', title: '업무 요청', note: 'WMS·MES에서 작업과 대상을 지정' },
@@ -699,8 +699,8 @@ export const messages: Record<Language, Messages> = {
         ],
       },
       das: {
-        kicker: 'DAS SOLUTION',
-        jump: 'DAS 솔루션 보기',
+        kicker: 'SPATIAL SORTING · DAS',
+        jump: '공간 분류 솔루션 보기',
         title: ['분배·피킹·반품을', '한 화면과 단말로.'],
         intro:
           'AMR 키오스크와 연동되는 관제 UI·현장 단말로 분배(DAS)·피킹(DPS)·반품(RETURN)을 처리합니다. 위치 탐색과 로봇 픽업에 이어 현장 분류까지 하나의 흐름으로 연결합니다.',
@@ -751,32 +751,32 @@ export const messages: Record<Language, Messages> = {
         ],
         supply: {
           kicker: 'SUPPLY PATTERNS',
-          title: 'RTLS · ROBOT · DAS 개별 또는 결합 공급',
+          title: '공간 인식 · 실행 · 분류 개별 또는 결합 공급',
           intro: 'Total Solution뿐 아니라 고객 요청과 현장 조건에 따라 필요한 솔루션만 단독 또는 결합해 공급합니다.',
           note: '공급 범위와 구성은 고객 요청과 현장 조건에 따라 협의합니다.',
           groups: [
             {
               kind: '개별 공급',
               items: [
-                { pattern: 'RTLS 단독', scope: 'UWB 측위 · 자산 탐색 · Tag 현장 표시' },
-                { pattern: 'ROBOT 단독', scope: 'AMR 운영 · Robot IMS 차량·미션 관제' },
-                { pattern: 'DAS 단독', scope: 'DAS · DPS · RETURN 분배·피킹·반품 처리' },
+                { pattern: '공간 인식 (RTLS)', scope: 'UWB 측위 · 자산 탐색 · Tag 현장 표시' },
+                { pattern: '공간 실행 (ROBOT)', scope: 'AMR 운영 · Robot IMS 차량·미션 관제' },
+                { pattern: '공간 분류 (DAS)', scope: 'DAS · DPS · RETURN 분배·피킹·반품 처리' },
               ],
             },
             {
               kind: '결합 공급',
               items: [
-                { pattern: 'RTLS + ROBOT', scope: '보정 좌표를 AMR 목적지·픽업에 연동' },
-                { pattern: 'ROBOT + DAS', scope: 'AMR 픽업·운반에 AMR 키오스크·분배·피킹 연동' },
-                { pattern: 'RTLS + DAS', scope: '위치 탐색·Tag 표시와 분배·피킹 연계' },
+                { pattern: '공간 인식 + 실행', scope: '보정 좌표를 AMR 목적지·픽업에 연동' },
+                { pattern: '공간 실행 + 분류', scope: 'AMR 픽업·운반에 AMR 키오스크·분배·피킹 연동' },
+                { pattern: '공간 인식 + 분류', scope: '위치 탐색·Tag 표시와 분배·피킹 연계' },
               ],
             },
             {
               kind: 'Total Solution',
               items: [
                 {
-                  pattern: 'RTLS + ROBOT + DAS',
-                  scope: '실시간으로 찾고 → 로봇이 픽업하고 → DAS·DPS·RETURN으로 분류까지 하나로 운영',
+                  pattern: '공간 인식 + 공간 실행 + 공간 분류',
+                  scope: '실시간으로 찾고 → 로봇으로 실행하고 → DAS·DPS·RETURN으로 분류까지 하나로 운영',
                   featured: true,
                 },
               ],
@@ -860,7 +860,7 @@ export const messages: Record<Language, Messages> = {
       ],
     },
     footer: {
-      tagline: 'AI 공간 지능 · RTLS · ROBOT · DAS 통합 플랫폼',
+      tagline: 'AI 공간 지능 · 공간 인식(RTLS) · 공간 실행(ROBOT) · 공간 분류(DAS)',
       copyright: '© OAXIS Co., Ltd. All rights reserved.',
     },
     lightbox: {
@@ -870,8 +870,8 @@ export const messages: Record<Language, Messages> = {
   },
   en: {
     meta: {
-      title: 'OAXIS | AI Spatial Intelligence · RTLS · ROBOT · DAS Platform',
-      description: 'Total Solution that locates in real time (RTLS), picks up with robots (AMR), and sorts with DAS·DPS·RETURN — OAXIS Co., Ltd.',
+      title: 'OAXIS | AI Spatial Intelligence · Awareness · Execution · Sorting',
+      description: 'A Total Solution for Spatial Awareness (RTLS), Spatial Execution (AMR), and AX-driven Spatial Sorting (DAS·DPS·RETURN) — OAXIS Co., Ltd.',
     },
     nav: {
       homeAria: 'OAXIS home',
@@ -885,8 +885,8 @@ export const messages: Record<Language, Messages> = {
       solutions: 'Solutions',
       solutionsMenuAria: 'Solution list',
       solutionsNav: [
-        { id: 'robot', title: 'Robot Solution (AMR)' },
-        { id: 'das', title: 'DAS Solution (DAS·DPS·RETURN)' },
+        { id: 'robot', title: 'Spatial Execution (ROBOT)' },
+        { id: 'das', title: 'Spatial Sorting (DAS)' },
         { id: 'industries', title: 'Industries' },
       ],
       news: 'News',
@@ -894,17 +894,17 @@ export const messages: Record<Language, Messages> = {
       language: 'Language',
     },
     home: {
-      kicker: 'AI Spatial Intelligence · RTLS · ROBOT · DAS',
+      kicker: 'AI Spatial Intelligence · Awareness · Execution · Sorting',
       title: ['Read the space,', 'reshape operations.'],
-      copy: 'A Total Solution that locates in real time (RTLS), picks up with autonomous robots (AMR), and sorts via DAS, DPS, and RETURN.',
-      proofs: ['RTLS Precision', 'AMR Pickup & Carry', 'DAS · DPS · RETURN Sorting'],
+      copy: 'A Total Solution for Spatial Awareness in real time, Spatial Execution with autonomous mobile robots, and AX-driven Spatial Sorting.',
+      proofs: ['Spatial Awareness · RTLS', 'Spatial Execution · ROBOT', 'Spatial Sorting · DAS'],
       cta: 'Explore the platform',
-      note: 'OAXIS / RTLS · ROBOTICS · DAS TOTAL SOLUTION',
+      note: 'OAXIS / SPATIAL AWARENESS · EXECUTION · SORTING',
       visualAlt: 'A site where mint path lines make the space readable and the flow of people and assets visible'
     },
     company: {
       title: ['We connect every flow on site', 'into one language.'],
-      intro: 'OAXIS is a spatial platform company that combines AI spatial intelligence with real-time location tracking.',
+      intro: 'OAXIS is an AI spatial intelligence platform company uniting Spatial Awareness (RTLS), Spatial Execution (ROBOT), and Spatial Sorting (DAS).',
       factoryAlt: 'OAXIS control room monitoring a live indoor location map overlooking the warehouse',
       values: [
         {
@@ -981,12 +981,12 @@ export const messages: Record<Language, Messages> = {
         intro: 'The system stack links work orders, floor locations, and sorting, while Robot IMS and DAS software run vehicles, picking, distribution, and returns.',
         nav: [
           { id: 'software-system', title: 'System Architecture' },
-          { id: 'software-robot', title: 'Robot IMS' },
-          { id: 'software-das', title: 'DAS Software' },
+          { id: 'software-robot', title: 'Spatial Execution (Robot IMS)' },
+          { id: 'software-das', title: 'Spatial Sorting (DAS Software)' },
         ],
         system: {
           kicker: 'SYSTEM ARCHITECTURE',
-          title: 'Spatial Intelligence · Robot · DAS system',
+          title: 'Spatial Awareness · Execution · Sorting Architecture',
           intro: 'REST API, MQTT, and SSE connect four layers. Work orders, missions, and sorting flow down. Location, status, and results flow up.',
           down: 'Orders · missions · sorting ↓',
           up: '↑ Location · status · results',
@@ -1038,7 +1038,7 @@ export const messages: Record<Language, Messages> = {
           ],
         },
         robot: {
-          kicker: 'ROBOT SOFTWARE',
+          kicker: 'SPATIAL EXECUTION · ROBOT SOFTWARE',
           title: 'Coordinates become robot missions.',
           intro:
             'Robot IMS runs vehicles, missions, and history on one screen. The AMR kiosk finishes pickup, add, and remove on the floor.',
@@ -1058,7 +1058,7 @@ export const messages: Record<Language, Messages> = {
           ],
         },
         das: {
-          kicker: 'DAS SOFTWARE',
+          kicker: 'SPATIAL SORTING · DAS SOFTWARE',
           title: 'Run distribution, picking, and returns on one unified software platform.',
           intro:
             'Switch modes inside a single DAS Server control UI to manage DAS (distribution), DPS (picking), and RETURN operations while syncing floor slot terminals and AMR kiosks in real time.',
@@ -1146,7 +1146,7 @@ export const messages: Record<Language, Messages> = {
         { title: 'ADAPTIVE CLOUD', note: '3D Spatial Compute', imageAlt: 'Adaptive cloud performing 3D spatial compute' },
       ],
       hybrid: {
-        kicker: 'HYBRID SPATIAL ENGINE',
+        kicker: 'SPATIAL AWARENESS · HYBRID SPATIAL ENGINE',
         title: 'Unite identified, untagged, and DAS sorting flows in one space.',
         copy: 'Typical RTLS sees only tagged targets. The Hybrid Spatial Engine combines UWB identified positioning, 60GHz high-performance radar tracking, and unified DAS·DPS·RETURN sorting in one spatial model — aligning RTLS, ROBOT, and DAS into end-to-end operational synergy.',
         imageAlt: 'A site where identified objects and unidentified targets are tracked together in one space',
@@ -1203,7 +1203,7 @@ export const messages: Record<Language, Messages> = {
         ],
       },
       das: {
-        kicker: 'DAS EXECUTION ENGINE',
+        kicker: 'SPATIAL SORTING · DAS ENGINE',
         title: 'Connect positioning and robotics straight to floor sorting and verification.',
         copy: 'Once real-time positioning and robot transfer reach the floor, distribution, picking, and returns follow. OAXIS’s DAS execution engine syncs with WMS, MES, and the AMR kiosk via REST API, MQTT, and SSE to handle slot terminal display, LED and barcode verification, and exception blocking in one stack.',
         uiAlt: 'DAS Server control UI directing distribution, picking, and return jobs in real time',
@@ -1276,7 +1276,7 @@ export const messages: Record<Language, Messages> = {
         {
           number: '01',
           title: 'Smart logistics & fulfillment',
-          description: 'High-density cell warehouse tracking and picking-path optimization',
+          description: 'High-density cell tracking, picking-path optimization, and DAS·DPS sorting',
           imageAlt: 'Smart logistics site with picking paths in a high-density cell warehouse',
         },
         {
@@ -1288,18 +1288,18 @@ export const messages: Record<Language, Messages> = {
         {
           number: '03',
           title: 'Smart retail & healthcare',
-          description: 'Real-time management of customer flow and critical medical assets',
+          description: 'Live customer flow, medical-device tracking, and store/RETURN sorting',
           imageAlt: 'Retail customer flow and hospital medical-device tracking together',
         },
       ],
       stat: 'Simultaneous tag monitoring and real-time updates for faster decisions.',
       statAlt: 'Live control screen tracking thousands of tags at once',
       robot: {
-        kicker: 'ROBOT SOLUTION',
-        jump: 'See the robot solution',
+        kicker: 'SPATIAL EXECUTION · ROBOT',
+        jump: 'See Spatial Execution',
         title: ['Find, move, and confirm', 'in one flow.'],
         intro:
-          'Indoor positioning finds the target, and the robot solution moves, picks, and carries it. The asset’s current location — not a fixed coordinate — becomes the AMR destination and work order.',
+          'Spatial Awareness (RTLS) locates the target, and Spatial Execution (ROBOT) moves, picks, and carries it. The asset’s current location — not a fixed coordinate — becomes the AMR destination and work order.',
         imageAlt: 'Fulfillment aisle showing UWB tracking on the AMR and UWB tags on moving and fixed assets',
         loop: [
           { number: '01', title: 'Work request', note: 'WMS or MES names the job and the target' },
@@ -1338,8 +1338,8 @@ export const messages: Record<Language, Messages> = {
         ],
       },
       das: {
-        kicker: 'DAS SOLUTION',
-        jump: 'See the DAS solution',
+        kicker: 'SPATIAL SORTING · DAS',
+        jump: 'See Spatial Sorting',
         title: ['Distribution, picking, and returns', 'in one screen and terminal.'],
         intro:
           'Handle distribution (DAS), picking (DPS), and returns (RETURN) through a control UI and floor terminals linked with the AMR kiosk — connecting location search, robot pickup, and on-site sorting in one flow.',
@@ -1390,32 +1390,32 @@ export const messages: Record<Language, Messages> = {
         ],
         supply: {
           kicker: 'SUPPLY PATTERNS',
-          title: 'RTLS · ROBOT · DAS standalone or combined supply',
+          title: 'Spatial Awareness · Execution · Sorting — standalone or combined',
           intro: 'Adopt the full Total Solution or deploy only the modules your site needs — standalone or in combination.',
           note: 'Supply scope and configuration are tailored to site requirements.',
           groups: [
             {
               kind: 'Standalone',
               items: [
-                { pattern: 'RTLS only', scope: 'UWB positioning · asset search · Tag floor display' },
-                { pattern: 'ROBOT only', scope: 'AMR operations · Robot IMS fleet & mission control' },
-                { pattern: 'DAS only', scope: 'DAS · DPS · RETURN distribution, picking, and returns' },
+                { pattern: 'Spatial Awareness (RTLS)', scope: 'UWB positioning · asset search · Tag floor display' },
+                { pattern: 'Spatial Execution (ROBOT)', scope: 'AMR operations · Robot IMS fleet & mission control' },
+                { pattern: 'Spatial Sorting (DAS)', scope: 'DAS · DPS · RETURN distribution, picking, and returns' },
               ],
             },
             {
               kind: 'Combined',
               items: [
-                { pattern: 'RTLS + ROBOT', scope: 'Feeds corrected coordinates into AMR destinations and pickups' },
-                { pattern: 'ROBOT + DAS', scope: 'Links AMR pickup and transport with AMR kiosks and sorting/picking' },
-                { pattern: 'RTLS + DAS', scope: 'Connects location search and Tag display with sorting/picking' },
+                { pattern: 'Awareness + Execution', scope: 'Feeds corrected coordinates into AMR destinations and pickups' },
+                { pattern: 'Execution + Sorting', scope: 'Links AMR pickup and transport with AMR kiosks and sorting/picking' },
+                { pattern: 'Awareness + Sorting', scope: 'Connects location search and Tag display with sorting/picking' },
               ],
             },
             {
               kind: 'Total Solution',
               items: [
                 {
-                  pattern: 'RTLS + ROBOT + DAS',
-                  scope: 'Locate in real time → pick up with robots → sort with DAS·DPS·RETURN on one platform',
+                  pattern: 'Spatial Awareness + Execution + Sorting',
+                  scope: 'Perceive in real time → execute with robots → sort with DAS·DPS·RETURN on one platform',
                   featured: true,
                 },
               ],
@@ -1499,7 +1499,7 @@ export const messages: Record<Language, Messages> = {
       ],
     },
     footer: {
-      tagline: 'AI SPATIAL INTELLIGENCE · RTLS · ROBOT · DAS PLATFORM',
+      tagline: 'AI SPATIAL INTELLIGENCE · AWARENESS · EXECUTION · SORTING',
       copyright: '© OAXIS Co., Ltd. All rights reserved.',
     },
     lightbox: {

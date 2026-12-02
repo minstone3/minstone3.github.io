@@ -1556,7 +1556,7 @@ a.industry:focus-visible { outline: 1px solid var(--mint); outline-offset: 4px; 
 }
 .das-supply-list li {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: 204px minmax(0, 1fr);
   gap: 8px 16px;
   align-items: baseline;
   padding: 10px 0;
