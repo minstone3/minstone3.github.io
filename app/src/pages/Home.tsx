@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import heroImage from '../assets/home-hero.webp'
+import hybridRadarImage from '../assets/tech-hybrid-radar.webp'
 import logisticsImage from '../assets/solution-logistics.webp'
 import manufacturingImage from '../assets/solution-manufacturing.webp'
 import retailHealthcareImage from '../assets/solution-retail-healthcare.webp'
@@ -14,6 +15,7 @@ const dasTerminalImages = [dasTerminalImage, dpsTerminalImage, returnTerminalIma
 
 export default function Home() {
   const { t } = useLanguage()
+  const awareness = t.home.awareness
   const robot = t.solutions.robot
   const das = t.solutions.das
 
@@ -44,6 +46,39 @@ export default function Home() {
             </Link>
             <p className="hero-note">{t.home.note}</p>
           </div>
+        </div>
+      </section>
+
+      <section className="section home-awareness" aria-labelledby="home-awareness-title">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <p className="product-kicker mono">{awareness.kicker}</p>
+              <h2 id="home-awareness-title">
+                {awareness.title[0]}
+                <br />
+                {awareness.title[1]}
+              </h2>
+            </div>
+            <p className="section-intro">{awareness.intro}</p>
+          </div>
+          <div className="awareness-stage">
+            <figure className="awareness-visual">
+              <img src={hybridRadarImage} alt={awareness.imageAlt} loading="lazy" decoding="async" />
+            </figure>
+            <div className="awareness-metrics">
+              {awareness.metrics.map((metric) => (
+                <div className="das-highlight" key={metric.label}>
+                  <span className="mono">{metric.label}</span>
+                  <strong>{metric.value}</strong>
+                  <p>{metric.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <Link className="robot-jump mono" to="/technology">
+            {awareness.jump}
+          </Link>
         </div>
       </section>
 

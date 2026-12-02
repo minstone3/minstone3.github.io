@@ -20,7 +20,7 @@ export default function Footer() {
             <NavLink to="/products">{t.nav.products}</NavLink>
             <NavLink to="/technology">{t.nav.technology}</NavLink>
             <NavLink to="/solutions">{t.nav.solutions}</NavLink>
-            <NavLink to="/solutions#das">DAS</NavLink>
+            <NavLink to="/solutions#das">{t.footer.sortingLink}</NavLink>
             <NavLink to="/contact">{t.nav.contact}</NavLink>
           </nav>
         </div>

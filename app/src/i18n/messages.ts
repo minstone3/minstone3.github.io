@@ -28,6 +28,14 @@ export type Messages = {
     cta: string
     note: string
     visualAlt: string
+    awareness: {
+      kicker: string
+      title: LinePair
+      intro: string
+      imageAlt: string
+      jump: string
+      metrics: Array<{ label: string; value: string; note: string }>
+    }
   }
   company: {
     title: LinePair
@@ -221,6 +229,12 @@ export type Messages = {
   footer: {
     tagline: string
     copyright: string
+    sortingLink: string
+    ctaBand: {
+      kicker: string
+      title: string
+      button: string
+    }
   }
   lightbox: {
     zoomHint: string
@@ -261,7 +275,20 @@ export const messages: Record<Language, Messages> = {
       proofs: ['공간 인식 · RTLS', '공간 실행 · ROBOT', '공간 분류 · DAS'],
       cta: '플랫폼 살펴보기',
       note: 'OAXIS / SPATIAL AWARENESS · EXECUTION · SORTING',
-      visualAlt: '공간이 민트색 동선으로 읽히며 사람과 자산의 흐름이 가시화된 현장'
+      visualAlt: '공간이 민트색 동선으로 읽히며 사람과 자산의 흐름이 가시화된 현장',
+      awareness: {
+        kicker: 'SPATIAL AWARENESS · RTLS',
+        title: ['식별과 비식별을', '하나의 공간으로 읽습니다.'],
+        intro:
+          'UWB 정밀 측위와 60GHz 고성능 레이더를 결합한 Hybrid Spatial Engine이 태그가 있는 자산부터 태그 없는 동선까지 10cm급 정밀도로 실시간 파악합니다.',
+        imageAlt: '식별 객체와 비식별 대상이 한 공간에서 함께 추적되는 하이브리드 현장',
+        jump: '공간 인식 기술 보기',
+        metrics: [
+          { label: 'UWB IDENTITY', value: '10cm급 정밀 측위', note: 'AI 딥러닝 NLOS 보정으로 철제 난반사 환경 대응' },
+          { label: '60GHz RADAR', value: '비식별 실시간 추적', note: '태그 없는 방문객·보행자·팔레트 동선까지 사각 해소' },
+          { label: 'LIVE FUSION', value: '10,000+ 동시 관제', note: '실시간 좌표를 로봇 미션과 현장 분류로 즉시 연동' },
+        ],
+      },
     },
     company: {
       title: ['현장의 모든 흐름을', '하나의 언어로 연결합니다.'],
@@ -862,6 +889,12 @@ export const messages: Record<Language, Messages> = {
     footer: {
       tagline: 'AI 공간 지능 · 공간 인식(RTLS) · 공간 실행(ROBOT) · 공간 분류(DAS)',
       copyright: '© OAXIS Co., Ltd. All rights reserved.',
+      sortingLink: '공간 분류',
+      ctaBand: {
+        kicker: 'POC · DEPLOYMENT · PARTNERSHIP',
+        title: '현장에 맞는 공간 인식 · 실행 · 분류 구성을 함께 논의해 보세요.',
+        button: '파트너십 문의',
+      },
     },
     lightbox: {
       zoomHint: '클릭하여 확대',
@@ -900,7 +933,20 @@ export const messages: Record<Language, Messages> = {
       proofs: ['Spatial Awareness · RTLS', 'Spatial Execution · ROBOT', 'Spatial Sorting · DAS'],
       cta: 'Explore the platform',
       note: 'OAXIS / SPATIAL AWARENESS · EXECUTION · SORTING',
-      visualAlt: 'A site where mint path lines make the space readable and the flow of people and assets visible'
+      visualAlt: 'A site where mint path lines make the space readable and the flow of people and assets visible',
+      awareness: {
+        kicker: 'SPATIAL AWARENESS · RTLS',
+        title: ['Read identified and untagged flows', 'in one space.'],
+        intro:
+          'Our Hybrid Spatial Engine fuses UWB precision positioning with 60GHz FMCW radar to track both tagged assets and untagged movement in real time at 10cm-level accuracy.',
+        imageAlt: 'A site where identified objects and unidentified targets are tracked together in one space',
+        jump: 'Explore Spatial Awareness',
+        metrics: [
+          { label: 'UWB IDENTITY', value: '10cm-level accuracy', note: 'AI NLOS correction holds precision in reflective metal sites' },
+          { label: '60GHz RADAR', value: 'Untagged live tracking', note: 'Eliminates blind spots for visitors, pedestrians, and pallets' },
+          { label: 'LIVE FUSION', value: '10,000+ live tags', note: 'Feeds real-time coordinates directly into robots and sorting' },
+        ],
+      },
     },
     company: {
       title: ['We connect every flow on site', 'into one language.'],
@@ -1501,6 +1547,12 @@ export const messages: Record<Language, Messages> = {
     footer: {
       tagline: 'AI SPATIAL INTELLIGENCE · AWARENESS · EXECUTION · SORTING',
       copyright: '© OAXIS Co., Ltd. All rights reserved.',
+      sortingLink: 'Sorting',
+      ctaBand: {
+        kicker: 'POC · DEPLOYMENT · PARTNERSHIP',
+        title: 'Discuss the right Spatial Awareness, Execution, and Sorting setup for your site.',
+        button: 'Partnership inquiry',
+      },
     },
     lightbox: {
       zoomHint: 'Click to enlarge',
