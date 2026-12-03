@@ -341,7 +341,7 @@ export const messages: Record<Language, Messages> = {
     },
     company: {
       title: ['현장의 모든 흐름을', '하나의 언어로 연결합니다.'],
-      intro: '(주)오아식스는 공간 인식(RTLS)·공간 실행(ROBOT)·공간 분류(DAS)를 하나로 연결하는 AI 공간 지능 플랫폼 전문 기업입니다.',
+      intro: '(주)오아식스는 공간 인식·공간 실행·공간 분류를 하나로 연결하는 AI 공간 지능 플랫폼 전문 기업입니다.',
       factoryAlt: '창고 현장을 바라보며 실시간 위치 지도를 관제하는 오아식스 관제실',
       values: [
         {
@@ -365,29 +365,29 @@ export const messages: Record<Language, Messages> = {
       ],
       vision: {
         kicker: 'TRIPLE ANY VISION',
-        title: ['Triple Any 자율 이동·작업으로', '공간 지능을 확장합니다.'],
+        title: ['Triple Any 자율 운영으로', '공간 지능을 확장합니다.'],
         intro:
-          '장소와 작업 의도를 함께 해석해 지정 장소나 이동 카트가 가리키는 위치로 자율 이동하고, 현장 조건에 맞는 Action까지 수행하는 차세대 운용 비전을 추진합니다.',
+          'Triple Any는 공간 인식·공간 실행·공간 분류를 아우르는 개념입니다. 장소와 작업 의도를 함께 해석해 지정 장소나 임의의 장소로 자율 이동·작업하고, 필요한 시기에 맞추어 분류와 실행까지 자율적으로 수행합니다.',
         stageImageAlt: '자율주행 모바일 매니퓰레이터가 경로를 따라 이동 카트로 접근해 부품을 수거하는 Triple Any 운용 장면',
         techLink: 'VLN · VLA 자율 실행 기술 보기 →',
         threeAny: [
           {
             number: '01',
             word: 'Anywhere',
-            title: '지정 장소와 임의 장소',
-            description: '등록된 목적지뿐 아니라 이동 카트가 지시한 임의의 위치로도 자율 이동합니다.',
+            title: '지정 장소와 임의의 장소',
+            description: '공간 인식을 바탕으로 등록된 목적지뿐 아니라 현장의 임의의 위치로도 자율 이동합니다.',
           },
           {
             number: '02',
             word: 'Anything',
-            title: '요청 작업을 Action으로 실행',
-            description: '지원 가능한 작업 범위 내에서 수거·이송·하역 등 현장 작업을 자율 수행합니다.',
+            title: '요청 작업을 자율 실행·분류',
+            description: '작업 의도를 해석해 수거·이송·하역부터 현장 분류·검수까지 자율적으로 수행합니다.',
           },
           {
             number: '03',
             word: 'Anytime',
-            title: '필요한 시점에 작업 시작',
-            description: '호출 또는 예약 시점에 설비 상태와 안전 조건을 확인한 뒤 작업을 시작합니다.',
+            title: '필요한 시기에 맞춘 자율 운영',
+            description: '호출·예약·현장 수요 시점에 맞추어 상태와 안전을 확인한 뒤 분류와 실행을 적시에 수행합니다.',
           },
         ],
       },
@@ -1055,7 +1055,7 @@ export const messages: Record<Language, Messages> = {
     },
     company: {
       title: ['We connect every flow on site', 'into one language.'],
-      intro: 'OAXIS is an AI spatial intelligence platform company uniting Spatial Awareness (RTLS), Spatial Execution (ROBOT), and Spatial Sorting (DAS).',
+      intro: 'OAXIS is an AI spatial intelligence platform company uniting Spatial Awareness, Spatial Execution, and Spatial Sorting.',
       factoryAlt: 'OAXIS control room monitoring a live indoor location map overlooking the warehouse',
       values: [
         {
@@ -1081,7 +1081,7 @@ export const messages: Record<Language, Messages> = {
         kicker: 'TRIPLE ANY VISION',
         title: ['Expanding spatial intelligence', 'with Triple Any autonomy.'],
         intro:
-          'We are advancing next-generation autonomous operations that interpret both space and task intent — navigating to fixed or dynamic cart-pointed locations and executing context-aware actions.',
+          'Triple Any encompasses Spatial Awareness, Spatial Execution, and Spatial Sorting. It interprets both space and task intent to move and work autonomously at fixed or arbitrary locations, and autonomously execute and sort right on time.',
         stageImageAlt: 'An autonomous mobile manipulator following a dynamic path toward a tagged cart in a smart factory',
         techLink: 'Explore VLN · VLA execution technology →',
         threeAny: [
@@ -1089,19 +1089,19 @@ export const messages: Record<Language, Messages> = {
             number: '01',
             word: 'Anywhere',
             title: 'Fixed & arbitrary locations',
-            description: 'Navigates autonomously to registered destinations or dynamic locations pointed out by mobile carts.',
+            description: 'Powered by Spatial Awareness, navigates autonomously to registered destinations or arbitrary on-site locations.',
           },
           {
             number: '02',
             word: 'Anything',
-            title: 'Turn requests into actions',
-            description: 'Executes collection, transfer, and unloading tasks within supported operational scopes.',
+            title: 'Autonomous execution & sorting',
+            description: 'Interprets task intent to autonomously perform collection, transfer, unloading, and on-site sorting.',
           },
           {
             number: '03',
             word: 'Anytime',
-            title: 'On-demand execution',
-            description: 'Starts jobs on call or schedule after verifying live status and safety conditions.',
+            title: 'Right-on-time autonomous flow',
+            description: 'Verifies live status and safety to autonomously trigger execution and sorting whenever demand arises.',
           },
         ],
       },
