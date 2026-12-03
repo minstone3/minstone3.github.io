@@ -54,10 +54,8 @@ export type Messages = {
       title: LinePair
       intro: string
       stageImageAlt: string
+      techLink: string
       threeAny: Array<{ number: string; word: string; title: string; description: string }>
-      techKicker: string
-      techVisuals: Array<{ label: string; imageAlt: string }>
-      vlnVla: Array<{ badge: string; subtitle: string; description: string }>
     }
   }
   products: {
@@ -119,6 +117,13 @@ export type Messages = {
       points: Array<{ title: string; description: string; example: string }>
       merits: Array<{ title: string; description: string; example: string }>
       cases: Array<{ title: string; description: string }>
+    }
+    vlnVla: {
+      kicker: string
+      title: string
+      copy: string
+      visuals: Array<{ label: string; imageAlt: string }>
+      items: Array<{ badge: string; subtitle: string; description: string }>
     }
     das: {
       kicker: string
@@ -359,11 +364,12 @@ export const messages: Record<Language, Messages> = {
         },
       ],
       vision: {
-        kicker: 'TRIPLE ANY · VLN · VLA VISION',
+        kicker: 'TRIPLE ANY VISION',
         title: ['Triple Any 자율 이동·작업으로', '공간 지능을 확장합니다.'],
         intro:
           '장소와 작업 의도를 함께 해석해 지정 장소나 이동 카트가 가리키는 위치로 자율 이동하고, 현장 조건에 맞는 Action까지 수행하는 차세대 운용 비전을 추진합니다.',
         stageImageAlt: '자율주행 모바일 매니퓰레이터가 경로를 따라 이동 카트로 접근해 부품을 수거하는 Triple Any 운용 장면',
+        techLink: 'VLN · VLA 자율 실행 기술 보기 →',
         threeAny: [
           {
             number: '01',
@@ -382,34 +388,6 @@ export const messages: Record<Language, Messages> = {
             word: 'Anytime',
             title: '필요한 시점에 작업 시작',
             description: '호출 또는 예약 시점에 설비 상태와 안전 조건을 확인한 뒤 작업을 시작합니다.',
-          },
-        ],
-        techKicker: 'GENERATIVE AI EXECUTION · VLN · VLA · HYBRID CONTROL',
-        techVisuals: [
-          {
-            label: 'VLN · VLA 3D 시맨틱 탐색 및 자율 작업',
-            imageAlt: '밝은 스마트 물류창고에서 OAXIS 자율주행 매니퓰레이터가 민트색 경로를 따라 장애물을 우회하고 대상 박스를 조작하는 장면',
-          },
-          {
-            label: '자연어 AI 지시 → 미션 자동 생성',
-            imageAlt: '자연어 음성 명령으로 출발지와 도착지 운송 계획을 자동 생성하는 OAXIS AI 지시 화면',
-          },
-        ],
-        vlnVla: [
-          {
-            badge: 'VLN',
-            subtitle: 'Vision → Language → Navigation',
-            description: '자연어 명령과 3D 시맨틱 맵으로 목적지를 탐색합니다.',
-          },
-          {
-            badge: 'VLA',
-            subtitle: 'Vision → Language → Action',
-            description: '현장 환경과 지시를 해석해 이동·하역·알림을 실행합니다.',
-          },
-          {
-            badge: 'SERVER · EDGE',
-            subtitle: '서버 이해·계획 / 엣지 인지·제어',
-            description: '서버가 계획을 세우고, 로봇 엣지가 실시간 주행·안전을 제어합니다.',
           },
         ],
       },
@@ -642,6 +620,38 @@ export const messages: Record<Language, Messages> = {
           {
             title: '스마트 리테일 & 헬스케어',
             description: '매장 재고 분류·RETURN 반품 처리와 고가 상품·의료기기 식별, 고객·보호자 동선 추적을 하나의 공간 플랫폼에서 통합 운영합니다.',
+          },
+        ],
+      },
+      vlnVla: {
+        kicker: 'SPATIAL EXECUTION · VLN · VLA',
+        title: '자연어 명령을 자율 이동과 현장 작업으로 실행합니다.',
+        copy: '생성형 AI 기반 VLN으로 자연어 목적지를 탐색하고, VLA로 현장 환경에 맞는 조작·하역·알림 행동을 생성합니다. 이해와 계획은 서버가, 지연에 민감한 실시간 인지·제어는 로봇 엣지가 분담합니다.',
+        visuals: [
+          {
+            label: 'VLN · VLA 3D 시맨틱 탐색 및 자율 작업',
+            imageAlt: '밝은 스마트 물류창고에서 OAXIS 자율주행 매니퓰레이터가 민트색 경로를 따라 장애물을 우회하고 대상 박스를 조작하는 장면',
+          },
+          {
+            label: '자연어 AI 지시 → 미션 자동 생성',
+            imageAlt: '자연어 음성 명령으로 출발지와 도착지 운송 계획을 자동 생성하는 OAXIS AI 지시 화면',
+          },
+        ],
+        items: [
+          {
+            badge: 'VLN',
+            subtitle: 'Vision → Language → Navigation',
+            description: '자연어 명령과 3D 시맨틱 맵으로 목적지를 탐색합니다.',
+          },
+          {
+            badge: 'VLA',
+            subtitle: 'Vision → Language → Action',
+            description: '현장 환경과 지시를 해석해 이동·하역·알림을 실행합니다.',
+          },
+          {
+            badge: 'SERVER · EDGE',
+            subtitle: '서버 이해·계획 / 엣지 인지·제어',
+            description: '서버가 계획을 세우고, 로봇 엣지가 실시간 주행·안전을 제어합니다.',
           },
         ],
       },
@@ -1068,11 +1078,12 @@ export const messages: Record<Language, Messages> = {
         },
       ],
       vision: {
-        kicker: 'TRIPLE ANY · VLN · VLA VISION',
+        kicker: 'TRIPLE ANY VISION',
         title: ['Expanding spatial intelligence', 'with Triple Any autonomy.'],
         intro:
           'We are advancing next-generation autonomous operations that interpret both space and task intent — navigating to fixed or dynamic cart-pointed locations and executing context-aware actions.',
         stageImageAlt: 'An autonomous mobile manipulator following a dynamic path toward a tagged cart in a smart factory',
+        techLink: 'Explore VLN · VLA execution technology →',
         threeAny: [
           {
             number: '01',
@@ -1091,34 +1102,6 @@ export const messages: Record<Language, Messages> = {
             word: 'Anytime',
             title: 'On-demand execution',
             description: 'Starts jobs on call or schedule after verifying live status and safety conditions.',
-          },
-        ],
-        techKicker: 'GENERATIVE AI EXECUTION · VLN · VLA · HYBRID CONTROL',
-        techVisuals: [
-          {
-            label: 'VLN · VLA 3D Semantic Navigation & Action',
-            imageAlt: 'An OAXIS Spatial Cart mobile manipulator in a bright smart warehouse following a mint navigation path around a pallet obstacle and picking a highlighted parts bin',
-          },
-          {
-            label: 'Natural-Language AI Command → Auto Mission',
-            imageAlt: 'OAXIS AI voice instruction UI turning a natural-language request into an automated AMR transport plan',
-          },
-        ],
-        vlnVla: [
-          {
-            badge: 'VLN',
-            subtitle: 'Vision → Language → Navigation',
-            description: 'Turns natural-language commands into 3D target coordinates.',
-          },
-          {
-            badge: 'VLA',
-            subtitle: 'Vision → Language → Action',
-            description: 'Translates scene context into motion, unloading, and alert actions.',
-          },
-          {
-            badge: 'SERVER · EDGE',
-            subtitle: 'Server planning / Edge control',
-            description: 'Server handles AI planning; robot edge runs real-time control and safety.',
           },
         ],
       },
@@ -1351,6 +1334,38 @@ export const messages: Record<Language, Messages> = {
           {
             title: 'Smart retail & healthcare',
             description: 'Run store inventory sorting, RETURN processing, staff/medical-device identification, and untagged visitor flow tracking on one spatial platform.',
+          },
+        ],
+      },
+      vlnVla: {
+        kicker: 'SPATIAL EXECUTION · VLN · VLA',
+        title: 'Turn natural-language commands into autonomous navigation and floor actions.',
+        copy: 'Generative AI-powered VLN resolves natural-language destinations while VLA produces context-aware manipulation, unloading, and alert sequences. High-level understanding and planning run on the server, while latency-sensitive perception and safety control run on the robot edge.',
+        visuals: [
+          {
+            label: 'VLN · VLA 3D Semantic Navigation & Action',
+            imageAlt: 'An OAXIS Spatial Cart mobile manipulator in a bright smart warehouse following a mint navigation path around a pallet obstacle and picking a highlighted parts bin',
+          },
+          {
+            label: 'Natural-Language AI Command → Auto Mission',
+            imageAlt: 'OAXIS AI voice instruction UI turning a natural-language request into an automated AMR transport plan',
+          },
+        ],
+        items: [
+          {
+            badge: 'VLN',
+            subtitle: 'Vision → Language → Navigation',
+            description: 'Turns natural-language commands into 3D target coordinates.',
+          },
+          {
+            badge: 'VLA',
+            subtitle: 'Vision → Language → Action',
+            description: 'Translates scene context into motion, unloading, and alert actions.',
+          },
+          {
+            badge: 'SERVER · EDGE',
+            subtitle: 'Server planning / Edge control',
+            description: 'Server handles AI planning; robot edge runs real-time control and safety.',
           },
         ],
       },

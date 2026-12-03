@@ -1,4 +1,5 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import ImageLightbox, { type LightboxImage } from '../components/ImageLightbox'
 import edgeServerImage from '../assets/tech-edge.webp'
 import aiCoreImage from '../assets/tech-ai-core.webp'
@@ -8,12 +9,15 @@ import hybridRadarImage from '../assets/tech-hybrid-radar.webp'
 import precisionImage from '../assets/tech-precision.webp'
 import onestopImage from '../assets/tech-onestop.webp'
 import onsiteImage from '../assets/tech-onsite.webp'
+import vlnVlaImage from '../assets/vision-vln-vla.webp'
+import aiVoiceImage from '../assets/vision-ai-voice.webp'
 import dasUiImage from '../assets/das-ui.webp'
 import dasTerminalImage from '../assets/das-terminal.png'
 import { useLanguage } from '../i18n/LanguageContext'
 
 const architectureImages = [edgeServerImage, aiCoreImage, middlewareImage, adaptiveCloudImage]
 const diffImages = [precisionImage, onestopImage, onsiteImage]
+const vlnVlaImages = [vlnVlaImage, aiVoiceImage]
 
 function DiffIcon({ index }: { index: number }) {
   if (index === 0) {
@@ -45,7 +49,14 @@ function DiffIcon({ index }: { index: number }) {
 
 export default function Technology() {
   const { t } = useLanguage()
+  const { hash } = useLocation()
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null)
+  const vlnVla = t.technology.vlnVla
+
+  useEffect(() => {
+    if (!hash) return
+    document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [hash])
 
   return (
     <>
@@ -130,6 +141,68 @@ export default function Technology() {
                 <p className="tech-hybrid-example">{merit.example}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section tech-vln" id="vln-vla" aria-labelledby="tech-vln-title">
+        <div className="wrap">
+          <div className="products-head">
+            <p className="product-kicker mono">{vlnVla.kicker}</p>
+            <h2 id="tech-vln-title">{vlnVla.title}</h2>
+            <p className="section-intro software-intro">{vlnVla.copy}</p>
+          </div>
+          <div className="vision-tech-panel">
+            <div className="vision-tech-visuals">
+              {vlnVla.visuals.map((visual, index) => (
+                <figure
+                  className="vision-tech-figure is-zoomable"
+                  key={visual.label}
+                  role="button"
+                  tabIndex={0}
+                  title={t.lightbox.zoomHint}
+                  onClick={() =>
+                    setLightbox({
+                      src: vlnVlaImages[index],
+                      alt: visual.imageAlt,
+                      caption: visual.label,
+                    })
+                  }
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      setLightbox({
+                        src: vlnVlaImages[index],
+                        alt: visual.imageAlt,
+                        caption: visual.label,
+                      })
+                    }
+                  }}
+                >
+                  <figcaption className="mono">{visual.label}</figcaption>
+                  <img
+                    src={vlnVlaImages[index]}
+                    alt={visual.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              ))}
+            </div>
+            <div className="vision-tech-grid">
+              {vlnVla.items.map((item, index) => (
+                <article
+                  className={index === 1 ? 'vision-tech-card is-accent' : 'vision-tech-card'}
+                  key={item.badge}
+                >
+                  <div className="vision-tech-head">
+                    <span className="das-badge mono">{item.badge}</span>
+                    <h3>{item.subtitle}</h3>
+                  </div>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>

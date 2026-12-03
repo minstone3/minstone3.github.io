@@ -1170,6 +1170,7 @@ a.industry:focus-visible { outline: 1px solid var(--mint); outline-offset: 4px; 
 #awareness,
 #robot,
 #das,
+#vln-vla,
 #industries { scroll-margin-top: calc(var(--header-h) + 12px); }
 .awareness-grid { margin-top: 22px; }
 .robot-stage {
