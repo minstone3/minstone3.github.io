@@ -1,23 +1,19 @@
 import { Link } from 'react-router-dom'
 import heroImage from '../assets/home-hero.webp'
 import hybridRadarImage from '../assets/tech-hybrid-radar.webp'
+import robotAmrImage from '../assets/robot-amr.webp'
+import dasUiImage from '../assets/das-ui.webp'
 import logisticsImage from '../assets/solution-logistics.webp'
 import manufacturingImage from '../assets/solution-manufacturing.webp'
 import retailHealthcareImage from '../assets/solution-retail-healthcare.webp'
-import robotAmrImage from '../assets/robot-amr.webp'
-import dasTerminalImage from '../assets/das-terminal.png'
-import dpsTerminalImage from '../assets/dps-terminal.png'
-import returnTerminalImage from '../assets/return-terminal.png'
 import { useLanguage } from '../i18n/LanguageContext'
 
+const pillarImages = [hybridRadarImage, robotAmrImage, dasUiImage]
 const solutionImages = [logisticsImage, manufacturingImage, retailHealthcareImage]
-const dasTerminalImages = [dasTerminalImage, dpsTerminalImage, returnTerminalImage]
 
 export default function Home() {
   const { t } = useLanguage()
-  const awareness = t.home.awareness
-  const robot = t.solutions.robot
-  const das = t.solutions.das
+  const pillars = t.home.pillars
 
   return (
     <>
@@ -49,102 +45,45 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section home-awareness" aria-labelledby="home-awareness-title">
+      <section className="section home-pillars-section" aria-labelledby="home-pillars-title">
         <div className="wrap">
           <div className="section-head">
             <div>
-              <p className="product-kicker mono">{awareness.kicker}</p>
-              <h2 id="home-awareness-title">
-                {awareness.title[0]}
+              <p className="product-kicker mono">{pillars.kicker}</p>
+              <h2 id="home-pillars-title">
+                {pillars.title[0]}
                 <br />
-                {awareness.title[1]}
+                {pillars.title[1]}
               </h2>
             </div>
-            <p className="section-intro">{awareness.intro}</p>
+            <p className="section-intro">{pillars.intro}</p>
           </div>
-          <div className="awareness-stage">
-            <figure className="awareness-visual">
-              <img src={hybridRadarImage} alt={awareness.imageAlt} loading="lazy" decoding="async" />
-            </figure>
-            <div className="awareness-metrics">
-              {awareness.metrics.map((metric) => (
-                <div className="das-highlight" key={metric.label}>
-                  <span className="mono">{metric.label}</span>
-                  <strong>{metric.value}</strong>
-                  <p>{metric.note}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <Link className="robot-jump mono" to="/technology">
-            {awareness.jump}
-          </Link>
-        </div>
-      </section>
-
-      <section className="section robot-solution" aria-labelledby="home-robot-title">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <p className="product-kicker mono">{robot.kicker}</p>
-              <h2 id="home-robot-title">
-                {robot.title[0]} {robot.title[1]}
-              </h2>
-            </div>
-            <p className="section-intro">{robot.intro}</p>
-          </div>
-          <div className="robot-stage">
-            <figure className="robot-visual">
-              <img src={robotAmrImage} alt={robot.imageAlt} loading="lazy" decoding="async" />
-            </figure>
-            <ol className="robot-loop">
-              {robot.loop.map((step) => (
-                <li key={step.number}>
-                  <span className="mono">{step.number}</span>
-                  <div>
-                    <strong>{step.title}</strong>
-                    <span>{step.note}</span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <Link className="robot-jump mono" to="/solutions#robot">
-            {robot.jump}
-          </Link>
-        </div>
-      </section>
-
-      <section className="section das-preview" aria-labelledby="home-das-title">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <p className="product-kicker mono">{das.kicker}</p>
-              <h2 id="home-das-title">
-                {das.title[0]}
-                <br />
-                {das.title[1]}
-              </h2>
-            </div>
-            <p className="section-intro">{das.intro}</p>
-          </div>
-          <div className="das-preview-grid">
-            {das.items.map((item, index) => (
-              <Link className="das-preview-card" to="/solutions#das" key={item.code}>
-                <div className="das-module-head">
-                  <span className="das-badge mono">{item.code}</span>
-                  <h3>{item.subtitle}</h3>
-                </div>
-                <p>{item.summary}</p>
-                <figure className="das-terminal-frame is-compact">
-                  <img src={dasTerminalImages[index]} alt={item.terminalAlt} loading="lazy" decoding="async" />
+          <div className="home-pillars">
+            {pillars.items.map((item, index) => (
+              <Link className="home-pillar-card" to={`/solutions#${item.id}`} key={item.id}>
+                <figure className={index === 2 ? 'home-pillar-image is-ui' : 'home-pillar-image'}>
+                  <img
+                    src={pillarImages[index]}
+                    alt={item.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </figure>
+                <div className="home-pillar-body">
+                  <div className="home-pillar-meta mono">
+                    <span>{item.number}</span>
+                    <span>{item.badge}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <div className="home-pillar-foot">
+                    <span className="home-pillar-metric mono">{item.metric}</span>
+                    <span className="home-pillar-more mono">{pillars.more}</span>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>
-          <Link className="robot-jump mono" to="/solutions#das">
-            {das.jump}
-          </Link>
         </div>
       </section>
 
@@ -164,7 +103,12 @@ export default function Home() {
             {t.solutions.items.map((item, index) => (
               <Link className="industry" to="/solutions#industries" key={item.number}>
                 <figure className="industry-image">
-                  <img src={solutionImages[index]} alt={item.imageAlt} loading="lazy" decoding="async" />
+                  <img
+                    src={solutionImages[index]}
+                    alt={item.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </figure>
                 <span className="industry-number">{item.number}</span>
                 <div>

@@ -9,6 +9,7 @@ import robotAmrImage from '../assets/robot-amr.webp'
 import robotCartImage from '../assets/robot-cart.webp'
 import robotImsImage from '../assets/robot-ims.webp'
 import robotKioskImage from '../assets/robot-kiosk.webp'
+import hybridRadarImage from '../assets/tech-hybrid-radar.webp'
 import dasUiImage from '../assets/das-ui.webp'
 import dasTerminalImage from '../assets/das-terminal.png'
 import dpsUiImage from '../assets/dps-ui.webp'
@@ -30,6 +31,7 @@ export default function Solutions() {
   const { hash } = useLocation()
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null)
   const [activeDasIndex, setActiveDasIndex] = useState(0)
+  const awareness = t.solutions.awareness
   const robot = t.solutions.robot
   const das = t.solutions.das
   const activeDas = das.items[activeDasIndex] ?? das.items[0]
@@ -42,6 +44,41 @@ export default function Solutions() {
 
   return (
     <>
+    <section className="section awareness-solution" id="awareness" aria-labelledby="awareness-title">
+      <div className="wrap">
+        <div className="section-head">
+          <div>
+            <p className="product-kicker mono">{awareness.kicker}</p>
+            <h2 id="awareness-title">
+              {awareness.title[0]}
+              <br />
+              {awareness.title[1]}
+            </h2>
+          </div>
+          <p className="section-intro">{awareness.intro}</p>
+        </div>
+
+        <div className="awareness-stage">
+          <figure className="awareness-visual">
+            <img src={hybridRadarImage} alt={awareness.imageAlt} loading="lazy" decoding="async" />
+          </figure>
+          <div className="awareness-metrics">
+            {awareness.metrics.map((metric) => (
+              <div className="das-highlight" key={metric.label}>
+                <span className="mono">{metric.label}</span>
+                <strong>{metric.value}</strong>
+                <p>{metric.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <Link className="robot-jump mono" to="/products#hardware">
+          {awareness.hardwareLink}
+        </Link>
+      </div>
+    </section>
+
     <section className="section robot-solution" id="robot" aria-labelledby="robot-title">
       <div className="wrap">
         <div className="section-head">

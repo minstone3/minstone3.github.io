@@ -1167,9 +1167,11 @@ a.industry:focus-visible { outline: 1px solid var(--mint); outline-offset: 4px; 
   font-size: clamp(28px, 2.5vw, 42px);
   white-space: nowrap;
 }
+#awareness,
 #robot,
 #das,
 #industries { scroll-margin-top: calc(var(--header-h) + 12px); }
+.awareness-grid { margin-top: 22px; }
 .robot-stage {
   display: grid;
   grid-template-columns: minmax(0, 1.82fr) minmax(220px, .64fr);
@@ -2256,6 +2258,101 @@ footer {
   border-left-color: var(--lime);
 }
 
+.home-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.home-pillar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(167, 239, 202, .18);
+  background: #0b2233;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.home-pillar-card::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--mint);
+  opacity: .55;
+  transition: opacity .2s ease;
+  content: "";
+  z-index: 2;
+}
+.home-pillar-card:hover,
+.home-pillar-card:focus-visible {
+  border-color: var(--mint);
+  transform: translateY(-2px);
+}
+.home-pillar-card:hover::before { opacity: 1; }
+.home-pillar-image {
+  margin: 0;
+  height: 200px;
+  overflow: hidden;
+  background: #071420;
+}
+.home-pillar-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-pillar-image.is-ui {
+  padding: 10px;
+}
+.home-pillar-image.is-ui img {
+  object-fit: contain;
+}
+.home-pillar-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+.home-pillar-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--mint);
+  font-size: 11px;
+}
+.home-pillar-body h3 {
+  margin: 0 0 10px;
+  color: var(--white);
+  font-size: 22px;
+  letter-spacing: -.04em;
+}
+.home-pillar-body p {
+  margin: 0 0 18px;
+  color: #b7c8cb;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.home-pillar-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(167, 239, 202, .14);
+}
+.home-pillar-metric {
+  color: var(--lime);
+  font-size: 11px;
+}
+.home-pillar-more {
+  color: var(--mint);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
 .awareness-stage {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
@@ -2467,6 +2564,7 @@ footer {
   #software-robot h3,
   #software-system h3 { white-space: normal; }
   .values,
+  .home-pillars,
   .vision-grid,
   .vision-tech-visuals,
   .vision-tech-grid,

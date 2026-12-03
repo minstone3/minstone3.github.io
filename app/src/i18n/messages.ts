@@ -28,13 +28,20 @@ export type Messages = {
     cta: string
     note: string
     visualAlt: string
-    awareness: {
+    pillars: {
       kicker: string
       title: LinePair
       intro: string
-      imageAlt: string
-      jump: string
-      metrics: Array<{ label: string; value: string; note: string }>
+      more: string
+      items: Array<{
+        id: string
+        number: string
+        badge: string
+        title: string
+        description: string
+        metric: string
+        imageAlt: string
+      }>
     }
   }
   company: {
@@ -135,6 +142,14 @@ export type Messages = {
     items: Array<{ number: string; title: string; description: string; imageAlt: string }>
     stat: string
     statAlt: string
+    awareness: {
+      kicker: string
+      title: LinePair
+      intro: string
+      imageAlt: string
+      hardwareLink: string
+      metrics: Array<{ label: string; value: string; note: string }>
+    }
     robot: {
       kicker: string
       jump: string
@@ -262,6 +277,7 @@ export const messages: Record<Language, Messages> = {
       solutions: '솔루션',
       solutionsMenuAria: '솔루션 목록',
       solutionsNav: [
+        { id: 'awareness', title: '공간 인식 (RTLS)' },
         { id: 'robot', title: '공간 실행 (ROBOT)' },
         { id: 'das', title: '공간 분류 (DAS)' },
         { id: 'industries', title: '적용 산업' },
@@ -278,17 +294,43 @@ export const messages: Record<Language, Messages> = {
       cta: '플랫폼 살펴보기',
       note: 'OAXIS / SPATIAL AWARENESS · EXECUTION · SORTING',
       visualAlt: '공간이 민트색 동선으로 읽히며 사람과 자산의 흐름이 가시화된 현장',
-      awareness: {
-        kicker: 'SPATIAL AWARENESS · RTLS',
-        title: ['식별과 비식별을', '하나의 공간으로 읽습니다.'],
+      pillars: {
+        kicker: 'TOTAL SOLUTION · 3 PILLARS',
+        title: ['인식하고, 실행하고,', '분류까지 하나로.'],
         intro:
-          'UWB 정밀 측위와 60GHz 고성능 레이더를 결합한 Hybrid Spatial Engine이 태그가 있는 자산부터 태그 없는 동선까지 10cm급 정밀도로 실시간 파악합니다.',
-        imageAlt: '식별 객체와 비식별 대상이 한 공간에서 함께 추적되는 하이브리드 현장',
-        jump: '공간 인식 기술 보기',
-        metrics: [
-          { label: 'UWB IDENTITY', value: '10cm급 정밀 측위', note: 'AI 딥러닝 NLOS 보정으로 철제 난반사 환경 대응' },
-          { label: '60GHz RADAR', value: '비식별 실시간 추적', note: '태그 없는 방문객·보행자·팔레트 동선까지 사각 해소' },
-          { label: 'LIVE FUSION', value: '10,000+ 동시 관제', note: '실시간 좌표를 로봇 미션과 현장 분류로 즉시 연동' },
+          '실시간 공간 인식(RTLS)을 기반으로 자율주행로봇 공간 실행(ROBOT)과 AX 기반 공간 분류(DAS)를 하나의 플랫폼으로 연결합니다.',
+        more: '자세히 보기 →',
+        items: [
+          {
+            id: 'awareness',
+            number: '01',
+            badge: 'SPATIAL AWARENESS · RTLS',
+            title: '공간 인식',
+            description:
+              '10cm급 UWB 식별 측위와 60GHz 레이더 비식별 추적을 결합해 사람·자산·재고의 흐름을 사각 없이 파악합니다.',
+            metric: '10cm 정밀 측위 · 10,000+ 관제',
+            imageAlt: '식별 객체와 비식별 대상이 한 공간에서 함께 추적되는 하이브리드 현장',
+          },
+          {
+            id: 'robot',
+            number: '02',
+            badge: 'SPATIAL EXECUTION · ROBOT',
+            title: '공간 실행',
+            description:
+              '보정된 현재 좌표를 목적지로 전달해 Spatial Cart와 Robot IMS가 픽업·운반 미션을 자율 실행합니다.',
+            metric: '동적 목적지 · AMR 자율 이송',
+            imageAlt: 'AMR의 UWB 위치 추적과 이동·고정 자산에 부착된 UWB 태그를 보여주는 물류센터 장면',
+          },
+          {
+            id: 'das',
+            number: '03',
+            badge: 'SPATIAL SORTING · DAS',
+            title: '공간 분류',
+            description:
+              '하나의 관제 UI와 현장 슬롯 단말로 분배(DAS)·피킹(DPS)·반품(RETURN)을 모드 전환하며 통합 운영합니다.',
+            metric: '오피킹률 95%↓ · 3모드 통합',
+            imageAlt: 'DAS · DPS · RETURN 작업을 통합 관리하는 DAS Server 관제 UI 화면',
+          },
         ],
       },
     },
@@ -695,6 +737,19 @@ export const messages: Record<Language, Messages> = {
       ],
       stat: '태그 동시 관제와 실시간 업데이트로 더 빠른 의사결정을 지원합니다.',
       statAlt: '수천 개 태그를 동시에 관제하는 실시간 관제 화면',
+      awareness: {
+        kicker: 'SPATIAL AWARENESS · RTLS',
+        title: ['식별과 비식별을', '하나의 공간으로 읽습니다.'],
+        intro:
+          'UWB 정밀 측위와 60GHz 고성능 레이더를 결합한 Hybrid Spatial Engine으로 이동·고정 자산부터 태그 없는 동선까지 실시간 파악하고, Spatial Tag·Dashboard로 현장에 즉시 표시합니다.',
+        imageAlt: '식별 객체와 비식별 대상이 한 공간에서 함께 추적되는 하이브리드 현장',
+        hardwareLink: 'Spatial Anchor · Tag · Dashboard 상세 사양 보기 →',
+        metrics: [
+          { label: 'UWB IDENTITY', value: '10cm급 정밀 측위', note: 'AI 딥러닝 NLOS 보정으로 철제 난반사 환경 대응' },
+          { label: '60GHz RADAR', value: '비식별 실시간 추적', note: '태그 없는 방문객·보행자·팔레트 동선까지 사각 해소' },
+          { label: 'LIVE FUSION', value: '10,000+ 동시 관제', note: '실시간 좌표를 로봇 미션과 현장 분류로 즉시 연동' },
+        ],
+      },
       robot: {
         kicker: 'SPATIAL EXECUTION · ROBOT',
         jump: '공간 실행 솔루션 보기',
@@ -931,6 +986,7 @@ export const messages: Record<Language, Messages> = {
       solutions: 'Solutions',
       solutionsMenuAria: 'Solution list',
       solutionsNav: [
+        { id: 'awareness', title: 'Spatial Awareness (RTLS)' },
         { id: 'robot', title: 'Spatial Execution (ROBOT)' },
         { id: 'das', title: 'Spatial Sorting (DAS)' },
         { id: 'industries', title: 'Industries' },
@@ -947,17 +1003,43 @@ export const messages: Record<Language, Messages> = {
       cta: 'Explore the platform',
       note: 'OAXIS / SPATIAL AWARENESS · EXECUTION · SORTING',
       visualAlt: 'A site where mint path lines make the space readable and the flow of people and assets visible',
-      awareness: {
-        kicker: 'SPATIAL AWARENESS · RTLS',
-        title: ['Read identified and untagged flows', 'in one space.'],
+      pillars: {
+        kicker: 'TOTAL SOLUTION · 3 PILLARS',
+        title: ['Perceive, execute,', 'and sort as one.'],
         intro:
-          'Our Hybrid Spatial Engine fuses UWB precision positioning with 60GHz FMCW radar to track both tagged assets and untagged movement in real time at 10cm-level accuracy.',
-        imageAlt: 'A site where identified objects and unidentified targets are tracked together in one space',
-        jump: 'Explore Spatial Awareness',
-        metrics: [
-          { label: 'UWB IDENTITY', value: '10cm-level accuracy', note: 'AI NLOS correction holds precision in reflective metal sites' },
-          { label: '60GHz RADAR', value: 'Untagged live tracking', note: 'Eliminates blind spots for visitors, pedestrians, and pallets' },
-          { label: 'LIVE FUSION', value: '10,000+ live tags', note: 'Feeds real-time coordinates directly into robots and sorting' },
+          'Built on real-time Spatial Awareness (RTLS), OAXIS connects autonomous Spatial Execution (ROBOT) and AX-driven Spatial Sorting (DAS) into one unified platform.',
+        more: 'Explore →',
+        items: [
+          {
+            id: 'awareness',
+            number: '01',
+            badge: 'SPATIAL AWARENESS · RTLS',
+            title: 'Spatial Awareness',
+            description:
+              'Fuses 10cm-level UWB identity with 60GHz untagged radar tracking to read people, assets, and inventory without blind spots.',
+            metric: '10cm accuracy · 10,000+ tags',
+            imageAlt: 'A site where identified objects and unidentified targets are tracked together in one space',
+          },
+          {
+            id: 'robot',
+            number: '02',
+            badge: 'SPATIAL EXECUTION · ROBOT',
+            title: 'Spatial Execution',
+            description:
+              'Sends corrected live coordinates as dynamic destinations so Spatial Cart and Robot IMS execute pickups and transfers autonomously.',
+            metric: 'Dynamic destinations · AMR transfer',
+            imageAlt: 'Fulfillment aisle showing UWB tracking on the AMR and UWB tags on moving and fixed assets',
+          },
+          {
+            id: 'das',
+            number: '03',
+            badge: 'SPATIAL SORTING · DAS',
+            title: 'Spatial Sorting',
+            description:
+              'Runs distribution (DAS), picking (DPS), and returns (RETURN) through one control UI and floor slot terminal stack.',
+            metric: '95%+ fewer mis-picks · 3-mode sync',
+            imageAlt: 'DAS Server control UI managing DAS, DPS, and RETURN operations on one platform',
+          },
         ],
       },
     },
@@ -1364,6 +1446,19 @@ export const messages: Record<Language, Messages> = {
       ],
       stat: 'Simultaneous tag monitoring and real-time updates for faster decisions.',
       statAlt: 'Live control screen tracking thousands of tags at once',
+      awareness: {
+        kicker: 'SPATIAL AWARENESS · RTLS',
+        title: ['Read identified and untagged flows', 'in one space.'],
+        intro:
+          'Our Hybrid Spatial Engine combines UWB precision positioning with 60GHz radar to track moving assets, fixed inventory, and untagged paths in real time — displaying instructions directly on Spatial Tags and Dashboards.',
+        imageAlt: 'A site where identified objects and unidentified targets are tracked together in one space',
+        hardwareLink: 'View Spatial Anchor · Tag · Dashboard hardware specs →',
+        metrics: [
+          { label: 'UWB IDENTITY', value: '10cm-level accuracy', note: 'AI NLOS correction holds precision in reflective metal sites' },
+          { label: '60GHz RADAR', value: 'Untagged live tracking', note: 'Eliminates blind spots for visitors, pedestrians, and pallets' },
+          { label: 'LIVE FUSION', value: '10,000+ live tags', note: 'Feeds real-time coordinates directly into robots and sorting' },
+        ],
+      },
       robot: {
         kicker: 'SPATIAL EXECUTION · ROBOT',
         jump: 'See Spatial Execution',
