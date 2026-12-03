@@ -346,7 +346,7 @@ export const messages: Record<Language, Messages> = {
         techVisuals: [
           {
             label: 'VLN · VLA 3D 시맨틱 탐색 및 자율 작업',
-            imageAlt: '다크 네이비 스마트 창고에서 자율주행 매니퓰레이터가 3D 시맨틱 포인트 클라우드와 민트색 경로를 따라 장애물을 우회하고 대상 박스를 조작하는 장면',
+            imageAlt: '밝은 스마트 물류창고에서 OAXIS 자율주행 매니퓰레이터가 민트색 경로를 따라 장애물을 우회하고 대상 박스를 조작하는 장면',
           },
           {
             label: '자연어 AI 지시 → 미션 자동 생성',
@@ -1015,7 +1015,7 @@ export const messages: Record<Language, Messages> = {
         techVisuals: [
           {
             label: 'VLN · VLA 3D Semantic Navigation & Action',
-            imageAlt: 'An autonomous mobile manipulator in a dark-navy smart warehouse projecting a mint 3D semantic point-cloud map, navigating around an obstacle, and grasping a highlighted target bin',
+            imageAlt: 'An OAXIS Spatial Cart mobile manipulator in a bright smart warehouse following a mint navigation path around a pallet obstacle and picking a highlighted parts bin',
           },
           {
             label: 'Natural-Language AI Command → Auto Mission',
