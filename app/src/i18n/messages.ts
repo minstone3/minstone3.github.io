@@ -449,9 +449,8 @@ export const messages: Record<Language, Messages> = {
               number: '01',
               title: 'EDGE & FIELD',
               items: [
-                { name: 'SPATIAL GATEWAY', note: '현장 신호 수집' },
+                { name: 'SPATIAL GATEWAY', note: '현장 신호 수집 · 실시간 위치 제어' },
                 { name: 'SPATIAL TAG', note: '위치 신호 송신' },
-                { name: 'SPATIAL ANCHOR', note: '위치 기준점' },
                 { name: 'SPATIAL CART (AMR)', note: '미션 실행 · AMR 키오스크' },
                 { name: 'DAS · DASHBOARD · SIGNAGE', note: '슬롯 표시 · 바코드 · LED · Contents' },
               ],
@@ -495,10 +494,10 @@ export const messages: Record<Language, Messages> = {
       },
       items: [
         {
-          id: 'anchor',
-          mark: 'A',
-          title: 'Spatial Anchor',
-          imageAlt: '안테나가 있는 Spatial Anchor 게이트웨이',
+          id: 'gateway',
+          mark: 'G',
+          title: 'Spatial Gateway',
+          imageAlt: '안테나가 있는 Spatial Gateway',
           specs: [
             { label: '무선 규격', value: 'UWB (IEEE 802.15.4z), 2.4GHz (IEEE 802.15.4), 60GHz FMCW RADAR' },
             { label: '통신 범위', value: '반경 50m 이상' },
@@ -556,8 +555,8 @@ export const messages: Record<Language, Messages> = {
       title: ['엣지부터 클라우드까지,', '운영 아키텍처를 설계합니다.'],
       intro: '현장의 데이터를 모으고, 해석하고, 바로 실행할 수 있는 하나의 플랫폼입니다.',
       overview: [
-        '실시간 위치 측위 시스템(RTLS)은 태그·앵커·레이더 하드웨어, 좌표를 산출하고 시각화하는 소프트웨어, 그리고 현장 인프라가 하나의 체계로 동작할 때 완성됩니다. 오아식스는 이 세 요소를 자체 기술로 설계·연동합니다. 식별이 필요한 대상에는 태그를 부착하고, 태그가 없는 대상은 고성능 레이더로 추적하며, 주요 지점에 Spatial Anchor를 배치하면 신호 송수신부터 좌표 계산·화면 표시까지 자사 스택 안에서 처리됩니다.',
-        '핵심은 초광대역(UWB) 기반의 정밀 측위와 고성능 레이더를 결합한 Hybrid Spatial Engine입니다. UWB가 태그를 식별해 cm급 좌표를 내고, 레이더가 태그가 없는 대상을 실시간으로 추적합니다. 다중 Spatial Anchor 시각 동기와 오차 보정을 적용해 실내에서도 식별·비식별 객체를 하나의 공간으로 안정적으로 제공합니다.',
+        '실시간 위치 측위 시스템(RTLS)은 태그·게이트웨이·레이더 하드웨어, 좌표를 산출하고 시각화하는 소프트웨어, 그리고 현장 인프라가 하나의 체계로 동작할 때 완성됩니다. 오아식스는 이 세 요소를 자체 기술로 설계·연동합니다. 식별이 필요한 대상에는 태그를 부착하고, 태그가 없는 대상은 고성능 레이더로 추적하며, 주요 지점에 Spatial Gateway를 배치하면 신호 송수신부터 좌표 계산·화면 표시까지 자사 스택 안에서 처리됩니다.',
+        '핵심은 초광대역(UWB) 기반의 정밀 측위와 고성능 레이더를 결합한 Hybrid Spatial Engine입니다. UWB가 태그를 식별해 cm급 좌표를 내고, 레이더가 태그가 없는 대상을 실시간으로 추적합니다. 다중 Spatial Gateway 시각 동기와 오차 보정을 적용해 실내에서도 식별·비식별 객체를 하나의 공간으로 안정적으로 제공합니다.',
       ],
       pillars: ['Hardware', 'Software', 'Infrastructure'],
       architecture: [
@@ -710,8 +709,8 @@ export const messages: Record<Language, Messages> = {
           {
             title: '원스톱 통합 공급',
             description:
-              '측위 하드웨어, 로봇 관제, 분류 소프트웨어를 서로 다른 벤더에서 조합하면 연동 비용과 책임 소재 문제가 생깁니다. 앵커·태그·디스플레이·DAS 단말·AI 플랫폼을 단일 아키텍처로 공급해 구축과 유지 부담을 줄입니다.',
-            imageAlt: '앵커·태그·디스플레이가 하나의 플랫폼으로 연결된 구성',
+              '측위 하드웨어, 로봇 관제, 분류 소프트웨어를 서로 다른 벤더에서 조합하면 연동 비용과 책임 소재 문제가 생깁니다. 게이트웨이·태그·디스플레이·DAS 단말·AI 플랫폼을 단일 아키텍처로 공급해 구축과 유지 부담을 줄입니다.',
+            imageAlt: '게이트웨이·태그·디스플레이가 하나의 플랫폼으로 연결된 구성',
           },
           {
             title: '현장 표시 · 실행 연결',
@@ -753,7 +752,7 @@ export const messages: Record<Language, Messages> = {
         intro:
           'UWB 정밀 측위와 60GHz 고성능 레이더를 결합한 Hybrid Spatial Engine으로 이동·고정 자산부터 태그 없는 동선까지 실시간 파악하고, Spatial Tag·Dashboard로 현장에 즉시 표시합니다.',
         imageAlt: '식별 객체와 비식별 대상이 한 공간에서 함께 추적되는 하이브리드 현장',
-        hardwareLink: 'Spatial Anchor · Tag · Dashboard 상세 사양 보기 →',
+        hardwareLink: 'Spatial Gateway · Tag · Dashboard 상세 사양 보기 →',
         metrics: [
           { label: 'UWB IDENTITY', value: '10cm급 정밀 측위', note: 'AI 딥러닝 NLOS 보정으로 철제 난반사 환경 대응' },
           { label: '60GHz RADAR', value: '비식별 실시간 추적', note: '태그 없는 방문객·보행자·팔레트 동선까지 사각 해소' },
@@ -769,7 +768,7 @@ export const messages: Record<Language, Messages> = {
         imageAlt: 'AMR의 UWB 위치 추적과 이동·고정 자산에 부착된 UWB 태그를 보여주는 물류센터 장면',
         loop: [
           { number: '01', title: '업무 요청', note: 'WMS·MES에서 작업과 대상을 지정' },
-          { number: '02', title: '현재 위치', note: 'Tag·Anchor가 자산 좌표와 상태를 수집' },
+          { number: '02', title: '현재 위치', note: 'Tag·Gateway가 자산 좌표와 상태를 수집' },
           { number: '03', title: '동적 미션', note: 'AI Core가 현재 좌표로 목적지를 설정' },
           { number: '04', title: '탐색·운반', note: 'AMR이 대상을 확인하고 픽업·이송' },
           { number: '05', title: '분류·결과 통합', note: '분류·분배·반품 결과를 관제와 이력에 반영' },
@@ -1163,9 +1162,8 @@ export const messages: Record<Language, Messages> = {
               number: '01',
               title: 'EDGE & FIELD',
               items: [
-                { name: 'SPATIAL GATEWAY', note: 'Field signal collection' },
+                { name: 'SPATIAL GATEWAY', note: 'Field signal collection · Real-time location control' },
                 { name: 'SPATIAL TAG', note: 'Location signal' },
-                { name: 'SPATIAL ANCHOR', note: 'Location reference' },
                 { name: 'SPATIAL CART (AMR)', note: 'Mission execution · AMR Kiosk' },
                 { name: 'DAS · DASHBOARD · SIGNAGE', note: 'Slot · Barcode · LED · Contents' },
               ],
@@ -1209,10 +1207,10 @@ export const messages: Record<Language, Messages> = {
       },
       items: [
         {
-          id: 'anchor',
-          mark: 'A',
-          title: 'Spatial Anchor',
-          imageAlt: 'Spatial Anchor gateway with dual antennas',
+          id: 'gateway',
+          mark: 'G',
+          title: 'Spatial Gateway',
+          imageAlt: 'Spatial Gateway with dual antennas',
           specs: [
             { label: 'Wireless', value: 'UWB (IEEE 802.15.4z), 2.4GHz (IEEE 802.15.4), 60GHz FMCW RADAR' },
             { label: 'Range', value: '50m+ radius' },
@@ -1270,8 +1268,8 @@ export const messages: Record<Language, Messages> = {
       title: ['From edge to cloud,', 'we design the operating architecture.'],
       intro: 'One platform that collects, interprets, and acts on field data immediately.',
       overview: [
-        'A real-time location system (RTLS) is complete when tag, anchor, and radar hardware, software that computes and visualizes coordinates, and on-site infrastructure work as one system. OAXIS designs and integrates all three with in-house technology. Attach tags where identity is needed, track untagged targets with high-performance radar, and place Spatial Anchors at key points — then everything from signal transmit/receive to coordinate calculation and on-screen display is handled inside our own stack.',
-        'The core is the Hybrid Spatial Engine, which combines Ultra-wideband (UWB) precision positioning with high-performance radar. UWB identifies tagged objects at centimeter-level coordinates, while radar tracks untagged targets in real time. With multi-anchor time synchronization and error correction, identified and unidentified objects stay in one stable indoor space.',
+        'A real-time location system (RTLS) is complete when tag, gateway, and radar hardware, software that computes and visualizes coordinates, and on-site infrastructure work as one system. OAXIS designs and integrates all three with in-house technology. Attach tags where identity is needed, track untagged targets with high-performance radar, and place Spatial Gateways at key points — then everything from signal transmit/receive to coordinate calculation and on-screen display is handled inside our own stack.',
+        'The core is the Hybrid Spatial Engine, which combines Ultra-wideband (UWB) precision positioning with high-performance radar. UWB identifies tagged objects at centimeter-level coordinates, while radar tracks untagged targets in real time. With multi-gateway time synchronization and error correction, identified and unidentified objects stay in one stable indoor space.',
       ],
       pillars: ['Hardware', 'Software', 'Infrastructure'],
       architecture: [
@@ -1424,8 +1422,8 @@ export const messages: Record<Language, Messages> = {
           {
             title: 'One-stop integrated supply',
             description:
-              'Mixing positioning hardware, robot control, and sorting software from different vendors creates integration cost and accountability gaps. We supply anchors, tags, displays, DAS terminals, and the AI platform as one architecture.',
-            imageAlt: 'Anchors, tags, and displays connected into one platform',
+              'Mixing positioning hardware, robot control, and sorting software from different vendors creates integration cost and accountability gaps. We supply gateways, tags, displays, DAS terminals, and the AI platform as one architecture.',
+            imageAlt: 'Gateways, tags, and displays connected into one platform',
           },
           {
             title: 'On-site display · execution link',
@@ -1467,7 +1465,7 @@ export const messages: Record<Language, Messages> = {
         intro:
           'Our Hybrid Spatial Engine combines UWB precision positioning with 60GHz radar to track moving assets, fixed inventory, and untagged paths in real time — displaying instructions directly on Spatial Tags and Dashboards.',
         imageAlt: 'A site where identified objects and unidentified targets are tracked together in one space',
-        hardwareLink: 'View Spatial Anchor · Tag · Dashboard hardware specs →',
+        hardwareLink: 'View Spatial Gateway · Tag · Dashboard hardware specs →',
         metrics: [
           { label: 'UWB IDENTITY', value: '10cm-level accuracy', note: 'AI NLOS correction holds precision in reflective metal sites' },
           { label: '60GHz RADAR', value: 'Untagged live tracking', note: 'Eliminates blind spots for visitors, pedestrians, and pallets' },
@@ -1483,7 +1481,7 @@ export const messages: Record<Language, Messages> = {
         imageAlt: 'Fulfillment aisle showing UWB tracking on the AMR and UWB tags on moving and fixed assets',
         loop: [
           { number: '01', title: 'Work request', note: 'WMS or MES names the job and the target' },
-          { number: '02', title: 'Live location', note: 'Tags and anchors collect the asset coordinate and status' },
+          { number: '02', title: 'Live location', note: 'Tags and gateways collect the asset coordinate and status' },
           { number: '03', title: 'Dynamic mission', note: 'AI Core sets the destination from the current coordinate' },
           { number: '04', title: 'Search and carry', note: 'The AMR confirms the target, then picks up and transfers it' },
           { number: '05', title: 'Sorting & sync', note: 'Assorting, picking, and return results sync back to monitoring' },
