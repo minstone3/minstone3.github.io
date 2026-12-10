@@ -466,7 +466,7 @@ export const messages: Record<Language, Messages> = {
             {
               title: 'Robot IMS',
               description:
-                '설비·경로·AMR 위치를 확인하고, Fleet 연결·운행·배터리를 모니터링합니다. 대상과 목적지를 지정해 미션을 전달하고, 진행·완료·예외를 이력으로 남깁니다. 관제는 오아식스가, 주행과 안전 제어는 Fleet Manager가 맡습니다.',
+                '설비·경로·AMR 위치를 확인하고, Fleet 연결·운행·배터리를 모니터링합니다. 대상과 목적지를 지정해 미션을 전달하고, 진행·완료·예외를 이력으로 남깁니다. 인지부터 실행까지, 단 하나의 통합 솔루션으로 연결하고 제어합니다.',
               imageAlt: 'AMR 위치와 운송 오더를 함께 보는 Robot IMS 관제 화면',
             },
             {
@@ -1179,7 +1179,7 @@ export const messages: Record<Language, Messages> = {
             {
               title: 'Robot IMS',
               description:
-                'See facilities, routes, and AMR positions, and monitor fleet link, motion, and battery. Assign a target and destination, then keep progress, completion, and exceptions in the history. OAXIS owns monitoring. The Fleet Manager owns driving and safety control.',
+                'See facilities, routes, and AMR positions, and monitor fleet link, motion, and battery. Assign a target and destination, then keep progress, completion, and exceptions in the history. Connect and control everything from awareness to execution in a single unified solution.',
               imageAlt: 'Robot IMS screen showing AMR positions and a transport order',
             },
             {
